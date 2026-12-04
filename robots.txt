@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# AI 검색·인용 크롤러: 인용 목적의 읽기를 허용합니다.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://ninizseo.github.io/sitemap.xml
