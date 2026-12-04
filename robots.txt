@@ -24,3 +24,5 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://ninizseo.github.io/sitemap.xml
+
+#DaumWebMasterTool:e156726ac8c73abaf9c76b17eae9cc8246f31079f9a9c6db3d73ecbdc36e7386:SW9oqcv3g1LQIEecpRUWjQ==
