@@ -961,7 +961,7 @@ section{padding:84px 0;scroll-margin-top:84px}
   ];
   var CTA_TEXT = /상담|문의|예약|구매|결제|신청|가입|견적|전화|카톡|카카오|채팅|톡하기|북킹|booking/i;
   var CTA_HREF = /(kakao|naver\.me|contact|reserve|reservation|booking|inquir|consult|estimate|appointment|talk)/i;
-  var CACHE_KEY = "ninizseo:qc:v2:";
+  var CACHE_KEY = "ninizseo:qc:v3:";
 
   var form = document.getElementById("qc-form");
   var input = document.getElementById("qc-url");
@@ -1078,28 +1078,33 @@ section{padding:84px 0;scroll-margin-top:84px}
     };
   }
 
+  function robotsResult(body, contentType) {
+    var clean = String(body || "").trim();
+    if (/\btext\/html\b|\bapplication\/xhtml\+xml\b/i.test(contentType || "") ||
+        /^<(?:!doctype\s+html\b|html\b|head\b|body\b)/i.test(clean)) return { state: "unknown" };
+    return { state: "ok", text: clean };
+  }
+
   async function readRobots(origin) {
     if (location.origin && origin.indexOf(location.origin + "/") === 0) {
       try {
         var own = await fetch(origin + "robots.txt", { cache: "no-store" });
-        if (own.ok) return { state: "ok", text: await own.text() };
-        return { state: "missing" };
+        if (own.status === 404 || own.status === 410) return { state: "missing" };
+        if (!own.ok) return { state: "unknown" };
+        return robotsResult(await own.text(), own.headers.get("content-type"));
       } catch (e) { /* reader로 */ }
     }
     try {
       var r = await grab("https://r.jina.ai/" + origin + "robots.txt", {}, 9000);
-      if (r.res.ok) {
-        if (/Warning: Target URL returned error (4|5)\d\d/i.test(r.text)) return { state: "missing" };
-        var i = r.text.indexOf("Markdown Content:");
-        return { state: "ok", text: i >= 0 ? r.text.slice(i + 17) : r.text };
-      }
+      var at = r.text.indexOf("Markdown Content:");
+      var envelope = at >= 0 ? r.text.slice(0, at) : r.text;
+      var upstream = envelope.match(/^\s*Warning:\s*Target URL returned error\s+([45]\d\d)\b/im);
+      if (upstream) return { state: /^(404|410)$/.test(upstream[1]) ? "missing" : "unknown" };
+      if (r.res.ok) return robotsResult(at >= 0 ? r.text.slice(at + "Markdown Content:".length) : r.text, "");
     } catch (e2) { /* 다음 경로 */ }
     try {
       var p = await grab("https://api.allorigins.win/raw?url=" + encodeURIComponent(origin + "robots.txt"), {}, 6000);
-      if (p.res.ok) {
-        if (/^(<!doctype|<html)/i.test(p.text.trim().slice(0, 60))) return { state: "missing" };
-        return { state: "ok", text: p.text };
-      }
+      if (p.res.ok) return robotsResult(p.text, "");
     } catch (e3) { /* 없음 */ }
     return { state: "unknown" };
   }
@@ -1135,27 +1140,20 @@ section{padding:84px 0;scroll-margin-top:84px}
   }
 
   function botAllowed(groups, bot, path) {
-    var name = bot.toLowerCase(), g = null, i, j;
-    for (i = 0; i < groups.length && !g; i++) {
-      for (j = 0; j < groups[i].agents.length; j++) {
-        var a = groups[i].agents[j];
-        if (a !== "*" && (a === name || name.indexOf(a) === 0)) { g = groups[i]; break; }
-      }
+    var name = bot.toLowerCase();
+    var matched = groups.filter(function (group) { return group.agents.indexOf(name) >= 0; });
+    if (!matched.length) {
+      matched = groups.filter(function (group) { return group.agents.indexOf("*") >= 0; });
     }
-    if (!g) {
-      for (i = 0; i < groups.length; i++) {
-        if (groups[i].agents.indexOf("*") >= 0) { g = groups[i]; break; }
-      }
-    }
-    if (!g) return true;
     var best = null;
-    for (i = 0; i < g.rules.length; i++) {
-      var r = g.rules[i];
-      if (!r.path) continue;
-      if (ruleMatch(r.path, path)) {
-        if (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.type === "allow")) best = r;
-      }
-    }
+    matched.forEach(function (group) {
+      group.rules.forEach(function (r) {
+        if (r.path && ruleMatch(r.path, path)) {
+          if (!best || r.path.length > best.path.length ||
+              (r.path.length === best.path.length && r.type === "allow")) best = r;
+        }
+      });
+    });
     return !best || best.type === "allow";
   }
 
@@ -1207,9 +1205,9 @@ section{padding:84px 0;scroll-margin-top:84px}
       else out.l1 = { tone: "warn", label: "AI 봇", text: blocked.length + "개 차단 — " + shortBots(blocked).join("·") };
       out.issues += blocked.length >= 3 ? 2 : (blocked.length ? 1 : 0);
     } else if (robots.state === "missing") {
-      out.l1 = { tone: "good", label: "AI 봇", text: "robots.txt 없음 — 5개 모두 허용" };
+      out.l1 = { tone: "", label: "AI 봇", text: "robots.txt 없음(404/410) — 이 파일로 지정한 차단 규칙은 확인되지 않음" };
     } else {
-      out.l1 = { tone: "", label: "AI 봇", text: "robots.txt 응답 없음 — 직접 확인이 필요합니다" };
+      out.l1 = { tone: "", label: "AI 봇", text: "robots.txt 응답 확인 불가 — 허용·차단을 판단할 수 없습니다" };
     }
 
     var tl = (f.title || "").length, dl = (f.desc || "").length, mi = [];
