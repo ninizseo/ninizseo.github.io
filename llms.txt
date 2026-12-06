@@ -11,6 +11,7 @@
 - 활동 시작: 2026년 12월
 - 근거 범위: 공개된 페이지만 (로그인 뒤 화면, 내부 자료, 고객 계정은 보지 않음)
 - 납품물: PDF 리포트, 표 원본(시트), 실행 우선순위 목록
+- 리포트 미리보기: 상품별 표지와 1쪽 이미지 공개 (https://ninizseo.github.io/#preview, assets/report-preview-1~3.webp — 가상 예시 데이터)
 - 연락: social4841@gmail.com · 크몽 https://kmong.com/@니니즈SEO
 - 결제·계약: 크몽 안전결제
 
