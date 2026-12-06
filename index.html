@@ -246,7 +246,7 @@ section[id]{scroll-margin-top:96px}
 .pv-note{margin-top:34px;font-size:.82rem;line-height:1.8;color:var(--ink-50);max-width:34em}
 
 /* preview modal */
-.pv-modal{position:fixed;inset:0;margin:auto;width:min(1360px,96vw);max-height:94vh;padding:0;border:1px solid var(--rule-strong);border-radius:4px;background:var(--sheet);color:var(--ink);box-shadow:0 40px 90px -40px rgba(3,10,25,.7);overflow:hidden;display:none}
+.pv-modal{position:fixed;inset:0;margin:auto;width:min(1240px,96vw);max-height:94vh;padding:0;border:1px solid var(--rule-strong);border-radius:4px;background:var(--sheet);color:var(--ink);box-shadow:0 40px 90px -40px rgba(3,10,25,.7);overflow:hidden;display:none}
 .pv-modal[open]{display:flex;flex-direction:column}
 .pv-modal::backdrop{background:rgba(5,14,30,.74)}
 .pv-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--rule);flex:0 0 auto}
@@ -255,7 +255,7 @@ section[id]{scroll-margin-top:96px}
 .pv-orig{font-size:.8rem;font-weight:600;color:var(--blue);border-bottom:1px solid rgba(29,79,216,.35);min-height:32px;display:inline-flex;align-items:center}
 .pv-close{width:40px;height:40px;border:1px solid var(--rule-strong);border-radius:3px;background:transparent;font-size:1rem;line-height:1;color:var(--ink);cursor:pointer}
 .pv-close:hover{background:rgba(11,25,48,.05)}
-.pv-modal-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px;overflow:auto;flex:1 1 auto;align-items:start}
+.pv-modal-body{display:flex;justify-content:center;gap:24px;padding:22px;overflow:auto;flex:1 1 auto;align-items:flex-start}
 .pv-modal-body figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 .pv-modal-body img{width:auto;max-width:100%;max-height:calc(94vh - 240px);border:1px solid var(--rule);background:#fff}
 .pv-modal-body figcaption{margin-top:8px;font-size:.74rem;color:var(--ink-50)}
@@ -415,7 +415,7 @@ section[id]{scroll-margin-top:96px}
   .pv-body{padding-top:0}
   .pv-list{margin-top:20px}
   .pv-modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0}
-  .pv-modal-body{grid-template-columns:1fr;padding:16px;gap:20px}
+  .pv-modal-body{flex-direction:column;align-items:center;padding:16px;gap:20px}
   .pv-modal-body img{max-height:calc(100dvh - 220px)}
   .pv-modal-head{padding:12px 16px}
   .pv-modal-foot{padding:10px 16px}
