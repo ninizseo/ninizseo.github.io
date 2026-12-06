@@ -98,8 +98,8 @@ section[id]{scroll-margin-top:96px}
 /* ---------- hero ---------- */
 .hero{padding:64px 0 88px;border-bottom:1px solid var(--rule-strong)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:start}
-.hero h1{font-size:clamp(2.3rem,4.5vw,3.9rem);line-height:1.15;letter-spacing:-.045em;font-weight:800}
-.hero .lead{margin-top:26px;max-width:33em;font-size:1.06rem;line-height:1.8;color:var(--ink-70)}
+.hero h1{text-wrap:balance;font-size:clamp(2.3rem,4.5vw,3.9rem);line-height:1.15;letter-spacing:-.045em;font-weight:800}
+.hero .lead{text-wrap:pretty;margin-top:26px;max-width:33em;font-size:1.06rem;line-height:1.8;color:var(--ink-70)}
 .hero .lead strong{color:var(--ink)}
 
 .check{margin-top:34px;max-width:580px}
@@ -111,8 +111,8 @@ section[id]{scroll-margin-top:96px}
 .check-form .btn{flex:0 0 auto;min-height:46px;padding:10px 18px;font-size:.92rem;white-space:nowrap}
 
 .check-hint{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:.82rem;line-height:1.7;color:var(--ink-50)}
-.check-hint button{font:inherit;font-size:.82rem;font-weight:600;color:var(--blue);background:none;border:0;border-bottom:1px solid rgba(29,79,216,.35);padding:0 0 1px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
-.check-hint button:hover{border-color:var(--blue)}
+.check-hint button{font:inherit;font-size:.82rem;font-weight:600;color:var(--blue);background:none;border:0;padding:4px 1px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(29,79,216,.4)}
+.check-hint button:hover{text-decoration-color:var(--blue)}
 .qc-err{margin-top:8px;font-size:.84rem;color:var(--warn);font-weight:600}
 
 .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 26px;margin-top:26px}
@@ -181,14 +181,14 @@ section[id]{scroll-margin-top:96px}
 .rail span{display:block;margin-top:5px;font-size:.86rem;font-weight:700;color:var(--ink-70)}
 .rail em{display:block;margin-top:12px;font-style:normal;font-size:.76rem;line-height:1.65}
 .body{min-width:0}
-.sec-head h2{font-size:clamp(1.7rem,2.9vw,2.45rem);line-height:1.3;letter-spacing:-.035em;font-weight:800;max-width:20em}
-.sec-head p{margin-top:16px;max-width:46em;font-size:1rem;line-height:1.8;color:var(--ink-70)}
+.sec-head h2{text-wrap:balance;font-size:clamp(1.7rem,2.9vw,2.45rem);line-height:1.3;letter-spacing:-.035em;font-weight:800;max-width:20em}
+.sec-head p{text-wrap:pretty;margin-top:16px;max-width:46em;font-size:1rem;line-height:1.8;color:var(--ink-70)}
 
 /* ---------- 01 problems ---------- */
 .problems{margin-top:36px;border-top:1px solid var(--ink)}
 .problem{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
 .problem dt{font-size:.76rem;font-weight:700;color:var(--ink-50)}
-.problem dd{margin:0;font-size:clamp(1.02rem,1.5vw,1.24rem);font-weight:700;line-height:1.55;letter-spacing:-.02em}
+.problem dd{margin:0;text-wrap:balance;font-size:clamp(1.02rem,1.5vw,1.24rem);font-weight:700;line-height:1.55;letter-spacing:-.02em}
 
 /* ---------- 02 areas ---------- */
 .areas{margin-top:34px}
@@ -210,18 +210,19 @@ section[id]{scroll-margin-top:96px}
 .product{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 44px;padding:30px 0 32px;border-bottom:1px solid var(--rule)}
 .product-no{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--blue)}
 .product h3{margin-top:8px;font-size:1.22rem;font-weight:800;letter-spacing:-.03em;line-height:1.4}
-.product-desc{margin-top:10px;font-size:.9rem;line-height:1.7;color:var(--ink-70);max-width:26em}
+.product-desc{text-wrap:pretty;margin-top:10px;font-size:.9rem;line-height:1.7;color:var(--ink-70);max-width:26em}
 .product-state{display:inline-block;margin-top:14px;padding:3px 8px;border:1px solid currentColor;border-radius:2px;font-size:.7rem;font-weight:700;color:var(--pass);line-height:1.5}
 .product-state.pending{color:var(--gold)}
-.product .text-link{margin-top:6px;font-size:.85rem}
+.product .text-link{display:flex;width:fit-content;margin-top:8px;font-size:.85rem}
+.nav-full{display:inline}
 .tiers{list-style:none}
 .tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 24px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
 .tier:first-child{padding-top:0}
 .tier:last-child{border-bottom:0;padding-bottom:0}
 .tier-name{grid-column:1;grid-row:1;font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--ink-50)}
 .tier.entry .tier-name{color:var(--blue)}
-.tier-spec{grid-column:1;grid-row:2;font-size:.84rem;line-height:1.6;color:var(--ink-70)}
-.tier-price{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--mono);font-size:1.02rem;font-weight:600;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.tier-spec{grid-column:1/-1;grid-row:2;font-size:.84rem;line-height:1.6;color:var(--ink-70)}
+.tier-price{grid-column:2;grid-row:1;align-self:baseline;padding-right:1px;font-family:var(--mono);font-size:1.02rem;font-weight:600;letter-spacing:-.03em;text-align:right;white-space:nowrap}
 .tier-price small{font-family:"Pretendard",sans-serif;font-size:.72rem;font-weight:600;color:var(--ink-50);margin-left:1px}
 .tier.entry{box-shadow:inset 3px 0 0 var(--blue);padding-left:12px;background:#F7F9FD}
 .tier-flag{display:inline-block;margin-left:6px;font-family:"Pretendard",sans-serif;font-size:.66rem;font-weight:700;color:var(--blue);vertical-align:middle}
@@ -234,14 +235,16 @@ section[id]{scroll-margin-top:96px}
 .film .rail b{color:#8FB4FF}
 .film .rail span{color:#DCE6F7}
 .film .rail em{color:#9FB0CC}
-.film-in{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start}
+.film-in{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"head phone" "points phone";grid-template-rows:auto 1fr;column-gap:56px;row-gap:0;align-items:start}
+.film-head{grid-area:head}
+.film-points-wrap{grid-area:points;margin-top:28px}
 .film h2{font-size:clamp(1.7rem,2.9vw,2.45rem);line-height:1.3;letter-spacing:-.035em;font-weight:800;color:#fff}
 .film .intro{margin-top:16px;max-width:34em;font-size:1rem;line-height:1.8;color:#B9C7DE}
-.film-points{margin-top:28px;border-top:1px solid var(--navy-line);max-width:36em}
+.film-points{border-top:1px solid var(--navy-line);max-width:36em}
 .film-points li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.11);font-size:.9rem;line-height:1.6;color:#D5E0F2}
 .film-points time{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--gold-fill);padding-top:2px}
 .film-note{margin-top:18px;font-size:.78rem;color:#93A6C4}
-.film-frame{margin:0}
+.film-frame{grid-area:phone;margin:0}
 .phone{width:100%;max-width:320px;margin-inline:auto;padding:8px;border:1px solid rgba(255,255,255,.24);border-radius:26px;background:#0B1D3C}
 .phone video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:19px;background:#000;color-scheme:dark}
 .film-cap{margin-top:12px;font-size:.74rem;color:#93A6C4;text-align:center}
@@ -261,7 +264,7 @@ section[id]{scroll-margin-top:96px}
 .case img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top}
 .case-meta{font-size:.74rem;font-weight:600;color:var(--ink-50);letter-spacing:.01em}
 .case h3{margin-top:7px;font-size:1.14rem;font-weight:800;letter-spacing:-.025em;line-height:1.45}
-.case .desc{margin-top:9px;font-size:.9rem;line-height:1.7;color:var(--ink-70);max-width:36em}
+.case .desc{text-wrap:pretty;margin-top:9px;font-size:.9rem;line-height:1.7;color:var(--ink-70);max-width:36em}
 .case-scores{display:flex;gap:34px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);max-width:430px}
 .case-scores dt{font-size:.68rem;font-weight:600;color:var(--ink-50);letter-spacing:.05em}
 .case-scores dd{margin:2px 0 0;font-family:var(--mono);font-size:1.24rem;font-weight:600;letter-spacing:-.04em;line-height:1.2}
@@ -271,12 +274,12 @@ section[id]{scroll-margin-top:96px}
 /* ---------- 07 faq ---------- */
 .faq{max-width:860px;margin-top:32px;border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:16px;align-items:start;padding:18px 2px;cursor:pointer;font-size:.98rem;font-weight:700;line-height:1.6;letter-spacing:-.015em;list-style:none}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:10px;align-items:start;padding:18px 0;cursor:pointer;font-size:.98rem;font-weight:700;line-height:1.6;letter-spacing:-.015em;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:var(--mono);font-size:1.2rem;font-weight:400;color:var(--blue);line-height:1.2;text-align:center;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq summary:hover{color:var(--blue)}
-.faq .a{padding:0 2px 20px;max-width:62em;font-size:.9rem;line-height:1.8;color:var(--ink-70)}
+.faq .a{text-wrap:pretty;padding:0 2px 20px;max-width:62em;font-size:.9rem;line-height:1.8;color:var(--ink-70)}
 .faq .a strong{color:var(--ink)}
 
 /* ---------- about ---------- */
@@ -290,7 +293,7 @@ section[id]{scroll-margin-top:96px}
 .facts dd{margin:0;color:var(--ink);font-weight:500}
 
 /* ---------- contact ---------- */
-.contact{background:var(--navy);color:#F2F6FC;padding:48px 44px;border-radius:2px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;align-items:start;background:var(--navy);color:#F2F6FC;padding:48px 44px;border-radius:2px}
 .contact .kicker{font-size:.76rem;font-weight:700;color:var(--gold-fill)}
 .contact h2{margin-top:12px;font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.35;letter-spacing:-.03em;font-weight:800;color:#fff;max-width:18em}
 .contact p{margin-top:14px;font-size:.94rem;line-height:1.8;color:#B9C7DE;max-width:38em}
@@ -300,6 +303,10 @@ section[id]{scroll-margin-top:96px}
 .contact .btn-ghost{color:#EEF3FA;border-color:rgba(255,255,255,.4)}
 .contact .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
 .contact small{display:block;margin-top:20px;font-size:.75rem;line-height:1.7;color:#93A6C4}
+.contact-facts{margin:0;border-top:1px solid rgba(255,255,255,.28)}
+.contact-facts>div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.82rem;line-height:1.6}
+.contact-facts dt{color:#93A6C4}
+.contact-facts dd{margin:0;color:#E3EAF7}
 
 /* ---------- footer ---------- */
 .site-foot{padding:44px 0 34px;font-size:.82rem;color:var(--ink-50)}
@@ -322,8 +329,12 @@ section[id]{scroll-margin-top:96px}
 @media (max-width:960px){
   :root{--pad:20px}
   .bar{flex-wrap:wrap;min-height:0;padding:12px 0 0;gap:12px;row-gap:0}
+  section[id]{scroll-margin-top:132px}
+  #check{scroll-margin-top:132px}
   .brand small{display:none}
-  .nav{order:3;width:100%;margin:4px 0 0;gap:20px;overflow-x:auto;font-size:.86rem;scrollbar-width:none}
+  .nav{order:3;width:100%;margin:4px 0 0;gap:18px;overflow-x:auto;font-size:.86rem;scrollbar-width:none;padding-right:4px;
+    -webkit-mask-image:linear-gradient(90deg,#000 96%,transparent);mask-image:linear-gradient(90deg,#000 96%,transparent)}
+  .nav-full{display:none}
   .nav::-webkit-scrollbar{display:none}
   .nav a{padding:10px 0}
   .head-cta{margin-left:auto;padding:9px 13px}
@@ -344,10 +355,10 @@ section[id]{scroll-margin-top:96px}
   .case{grid-template-columns:260px minmax(0,1fr);gap:24px}
   .about{grid-template-columns:1fr;gap:28px}
   .film{padding:64px 0}
-  .film-in{grid-template-columns:1fr;gap:32px}
-  .film-frame{order:-1}
+  .film-in{grid-template-columns:1fr;grid-template-areas:"head" "phone" "points";gap:28px}
+  .film-points-wrap{margin-top:0}
   .phone{max-width:280px}
-  .contact{padding:38px 26px}
+  .contact{grid-template-columns:1fr;gap:28px;padding:38px 26px}
   .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
   .foot-grid>div:first-child{grid-column:1/-1}
 }
@@ -377,9 +388,12 @@ section[id]{scroll-margin-top:96px}
   .contact .btn{width:100%}
 }
 @media (max-width:560px){
-  .hero h1{font-size:clamp(2rem,8.6vw,2.5rem)}
+  .hero h1{text-wrap:balance;font-size:clamp(2rem,8.6vw,2.5rem)}
   .br-lg{display:none}
-  .hero-specs{grid-template-columns:1fr 1fr;gap:12px 18px}
+  .hero-specs{grid-template-columns:1fr;gap:0}
+  .hero-specs>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule)}
+  .hero-specs dt{font-size:.78rem}
+  .hero-specs dd{margin-top:0}
   .sheet{padding:20px 18px 18px}
   .faq summary{font-size:.93rem}
 }
@@ -547,6 +561,33 @@ section[id]{scroll-margin-top:96px}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -560,8 +601,8 @@ section[id]{scroll-margin-top:96px}
     <nav class="nav" aria-label="주 메뉴">
       <a href="#check">무료 진단</a>
       <a href="#areas">진단 영역</a>
-      <a href="#services">상품과 가격</a>
-      <a href="#short">18초 영상</a>
+      <a href="#services"><span class="nav-full">상품과 </span>가격</a>
+      <a href="#short"><span class="nav-full">18초 </span>영상</a>
       <a href="#work">사례</a>
       <a href="#faq">질문</a>
     </nav>
@@ -578,14 +619,14 @@ section[id]{scroll-margin-top:96px}
     <div>
       <h1 id="hero-title">검색에 안 보이는 이유를,<br class="br-lg"> 7개 영역으로 확정합니다</h1>
       <p class="lead">
-        홈페이지에 <strong>공개된 페이지만</strong> 읽고 크롤링·색인부터 구조화 데이터, AI 검색, 전환 문구까지 잽니다.
+        홈페이지에 <strong>공개된 페이지만</strong> 읽고 크롤링과 색인부터 구조화 데이터, AI 검색, 전환 문구까지 잽니다.
         순위를 올려 드리는 대행이 아니라, 지금 어디서 밀리는지를 <strong>문서로 확정</strong>하는 진단입니다.
       </p>
 
       <div class="check" id="check">
         <label for="qc-url">진단할 홈페이지 주소</label>
         <form class="check-form" id="qc-form" novalidate>
-          <input id="qc-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="myclinic.co.kr" aria-describedby="qc-hint">
+          <input id="qc-url" name="url" type="text" size="1" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="myclinic.co.kr" aria-describedby="qc-hint">
           <button class="btn btn-primary" type="submit" id="qc-go">3초 무료 진단</button>
         </form>
         <p class="qc-err" id="qc-err" role="alert" hidden></p>
@@ -859,17 +900,19 @@ section[id]{scroll-margin-top:96px}
     </div>
     <div class="body">
       <div class="film-in">
-        <div>
+        <div class="film-head">
           <h2 id="short-title">18초로 보는 진단 방식</h2>
           <p class="intro">진단이 어떤 순서로 진행되는지를 18초 영상 하나에 담았습니다. 새로 만든 홈페이지가 검색에서 빠지는 이유부터, 점수와 고칠 순서가 문서로 나오는 지점까지.</p>
-          <ul class="film-points">
+        </div>
+        <div class="film-points-wrap">
+        <ul class="film-points">
             <li><time>00:00</time><span>새로 만든 홈페이지가 검색에 안 뜨는 이유</span></li>
             <li><time>00:03</time><span>관측한 것: 읽히지 않는 구조, 구조화 데이터 0건, 첫 화면에 없는 예약 버튼</span></li>
             <li><time>00:07</time><span>7개 영역 점수와 고칠 순서를 하나로</span></li>
             <li><time>00:12</time><span>관측, 추정, 실행 순위로 정리해 문서로 납품</span></li>
             <li><time>00:15</time><span>크몽에서 ‘니니즈SEO’로 이어집니다</span></li>
-          </ul>
-          <p class="film-note">재생 버튼을 누르면 소리와 함께 시작합니다. 18초, 세로 영상, 화면 안에 문장이 들어 있습니다.</p>
+        </ul>
+        <p class="film-note">재생 버튼을 누르면 소리와 함께 시작합니다. 18초, 세로 영상, 화면 안에 문장이 들어 있습니다.</p>
         </div>
         <figure class="film-frame">
           <div class="phone">
@@ -991,7 +1034,7 @@ section[id]{scroll-margin-top:96px}
       <div class="faq">
         <details open>
           <summary>무료 3초 진단은 무엇을 보나요?</summary>
-          <div class="a">홈페이지 첫 페이지 1장과 <strong>robots.txt</strong>만 봅니다. AI 검색 봇(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended)의 허용 여부, 제목·설명·H1·대표주소, 전화·예약·문의 동선과 HTTPS입니다. 사이트 전체 상태와는 다를 수 있고, 7개 영역 전수 진단은 유료 상품에서 30페이지까지 봅니다.</div>
+          <div class="a">홈페이지 첫 페이지 1장과 <strong>robots.txt</strong>만 봅니다. AI 검색 봇(GPTBot·<wbr>OAI-SearchBot·<wbr>ClaudeBot·<wbr>PerplexityBot·<wbr>Google-Extended)의 허용 여부, 제목·설명·H1·대표주소, 전화·예약·문의 동선과 HTTPS입니다. 사이트 전체 상태와는 다를 수 있고, 7개 영역 전수 진단은 유료 상품에서 30페이지까지 봅니다.</div>
         </details>
         <details>
           <summary>검색 순위를 올려 주나요?</summary>
@@ -1044,7 +1087,7 @@ section[id]{scroll-margin-top:96px}
           <h2 id="about-title">니니즈SEO는 이렇게 일합니다</h2>
           <p>
             니니즈SEO는 부산에서 활동하는 1인 SEO·GEO·CRO 진단 서비스입니다. 2026년 12월부터 크몽에서 진단 상품을 판매하고 있으며,
-            모든 진단은 <strong>공개된 페이지만</strong>을 근거로 합니다. 순위·노출·AI 인용을 확약하지 않고, 확인한 것과 해석한 것을 나눠 적습니다.
+            모든 진단은 <strong>공개된 페이지만</strong>을 근거로 합니다. 순위와 노출, AI 인용을 확약하지 않고, 확인한 것과 해석한 것을 나눠 적습니다.
             납품물은 PDF 리포트와 표 원본, 실행 우선순위 목록입니다.
           </p>
         </div>
@@ -1071,6 +1114,7 @@ section[id]{scroll-margin-top:96px}
     </div>
     <div class="body">
       <div class="contact">
+        <div>
         <p class="kicker">무료 3초 진단 다음에</p>
         <h2 id="contact-title">지금 어디서 밀리는지부터 확인하세요</h2>
         <p>사이트 주소와 업종만 알려 주시면, 확인할 수 있는 범위와 걸리는 기간을 먼저 답해 드립니다.</p>
@@ -1079,6 +1123,13 @@ section[id]{scroll-margin-top:96px}
           <a class="btn btn-ghost" href="mailto:social4841@gmail.com?subject=%5B%EB%8B%88%EB%8B%88%EC%A6%88SEO%5D%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">social4841@gmail.com</a>
         </div>
         <small>결제와 계약은 크몽 안전결제를 통해 이루어집니다. 이메일은 상담·견적 문의용입니다.</small>
+        </div>
+        <dl class="contact-facts">
+          <div><dt>문의</dt><dd>크몽 메시지, 이메일</dd></div>
+          <div><dt>납품</dt><dd>PDF 리포트, 표 원본</dd></div>
+          <div><dt>기간</dt><dd>3영업일에서 21일</dd></div>
+          <div><dt>근거</dt><dd>공개된 페이지</dd></div>
+        </dl>
       </div>
     </div>
   </div>
