@@ -7,7 +7,7 @@
 <meta name="description" content="홈페이지의 공개된 페이지만으로 크롤링·색인, 온페이지, 구조화 데이터, 성능, AI 검색(GEO), 전환(CRO), 카피까지 7개 영역을 진단합니다. 순위·노출을 약속하지 않고, 지금 어디서 밀리는지를 PDF 리포트와 실행 우선순위로 정리합니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="니니즈SEO">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#F4F6FA">
 <link rel="canonical" href="https://ninizseo.github.io/">
 <link rel="alternate" type="text/plain" href="https://ninizseo.github.io/llms.txt" title="llms.txt">
 
@@ -39,13 +39,13 @@
 @font-face{font-family:"Pretendard";src:url("assets/pretendard-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 
 :root{
-  --paper:#F5F7FA;--sheet:#FFFFFF;
-  --ink:#0B1930;--ink-70:#3E4B63;--ink-50:#65718A;
-  --rule:#E3E8F1;--rule-strong:#CCD5E3;
+  --paper:#F4F6FA;--sheet:#FFFFFF;
+  --ink:#0A1830;--ink-70:#3C4A63;--ink-50:#67738A;
+  --rule:#E2E8F2;--rule-strong:#C7D0DE;
   --blue:#1D4FD8;--blue-soft:#EDF2FD;
   --gold:#9A6100;--gold-fill:#F2B233;
   --warn:#B0341C;--pass:#0C6B52;
-  --navy:#081A38;--navy-line:rgba(255,255,255,.16);
+  --navy:#07172F;--navy-line:rgba(255,255,255,.16);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --wrap:1180px;--pad:32px;--sec:104px;
 }
@@ -91,19 +91,27 @@ section[id]{scroll-margin-top:96px}
 .btn-primary:hover{background:#1740AD;border-color:#1740AD}
 .btn-primary[disabled]{opacity:.6;cursor:progress}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
-.btn-ghost:hover{border-color:var(--ink);background:rgba(11,25,48,.04)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(10,24,48,.04)}
 .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:700;color:var(--blue);border-bottom:1px solid rgba(29,79,216,.35)}
 .text-link:hover{border-color:var(--blue)}
 
 /* ---------- hero ---------- */
-.hero{padding:76px 0 96px;border-bottom:1px solid var(--rule-strong)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:72px;align-items:start}
-.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--blue)}
-.hero h1{text-wrap:balance;margin-top:18px;font-size:clamp(2.2rem,4.2vw,3.5rem);line-height:1.2;letter-spacing:-.045em;font-weight:800}
-.hero .lead{text-wrap:pretty;margin-top:26px;max-width:24em;font-size:1.14rem;line-height:1.85;color:var(--ink-70)}
-.hero .lead strong{color:var(--ink)}
+.hero{padding:58px 0 76px;border-bottom:1px solid var(--rule-strong)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:64px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:.8rem;font-weight:600;color:var(--ink-70);letter-spacing:-.01em}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--blue);flex:0 0 auto}
+.hero h1{text-wrap:balance;margin-top:18px;font-size:clamp(2.05rem,3.8vw,3.2rem);line-height:1.19;letter-spacing:-.05em;font-weight:800}
+.hero h1 .num{font-family:var(--mono);font-weight:600;letter-spacing:-.06em}
+.hero .lead{text-wrap:pretty;margin-top:18px;max-width:25em;font-size:1.08rem;line-height:1.86;color:var(--ink-70)}
+.hero .lead strong{color:var(--ink);font-weight:700}
 
-.check{margin-top:36px;max-width:560px}
+.trust{margin-top:26px;border-top:1px solid var(--ink);max-width:560px}
+.trust li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.trust li::before{content:"";width:7px;height:7px;margin-top:9px;background:var(--blue)}
+.trust b{display:block;font-size:.94rem;font-weight:700;letter-spacing:-.015em;line-height:1.5}
+.trust span{display:block;margin-top:2px;font-size:.82rem;line-height:1.65;color:var(--ink-50)}
+
+.check{margin-top:22px;max-width:560px}
 .check label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-50)}
 .check-form{display:flex;gap:6px;margin-top:8px;padding:6px;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:3px;transition:border-color .18s,box-shadow .18s}
 .check-form:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,79,216,.12)}
@@ -116,63 +124,93 @@ section[id]{scroll-margin-top:96px}
 .check-hint button:hover{text-decoration-color:var(--blue)}
 .qc-err{margin-top:8px;font-size:.84rem;color:var(--warn);font-weight:600}
 
-.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 28px;margin-top:30px}
-.hero-links a{font-size:.92rem;font-weight:600;color:var(--ink-70);border-bottom:1px solid transparent;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 26px;margin-top:20px}
+.hero-links a{font-size:.9rem;font-weight:600;color:var(--ink-70);border-bottom:1px solid transparent;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
 .hero-links a:hover{color:var(--ink);border-color:var(--ink)}
 .hero-links a.primary{color:var(--ink);font-weight:700;border-color:var(--ink)}
 .hero-links a.primary:hover{color:var(--blue);border-color:var(--blue)}
 
-.hero-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule-strong);max-width:560px}
-.hero-specs dt{font-size:.72rem;font-weight:600;color:var(--ink-50)}
-.hero-specs dd{margin:5px 0 0;font-size:.86rem;font-weight:600;color:var(--ink)}
+/* ---------- hero document showcase ---------- */
+.doc-col{min-width:0}
+.doc{position:relative;margin:0}
+.doc-sheets{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:14px;align-items:start;max-width:520px;margin-inline:auto;padding:10px 0 16px}
+.doc-sheets img{width:100%;border:1px solid rgba(10,24,48,.14)}
+.doc-cover{grid-column:1;grid-row:1;transform:rotate(-1.5deg);transform-origin:left top;box-shadow:0 40px 56px -34px rgba(6,18,40,.7);z-index:2}
+.doc-page{grid-column:2;grid-row:1;transform:rotate(1.2deg) translateY(3%);transform-origin:right top;box-shadow:0 26px 44px -30px rgba(10,24,48,.5);z-index:1}
+.doc-tag{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:6px;background:var(--sheet);border:1px solid var(--rule-strong);padding:5px 9px 5px 8px;font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;box-shadow:0 10px 20px -14px rgba(10,24,48,.7)}
+.doc-tag::before{content:"";width:5px;height:5px;background:var(--blue)}
+.doc-tag.t1{left:-10px;top:37%}
+.doc-tag.t2{left:-10px;bottom:8%;top:auto;right:auto}
+.doc-zoom{position:absolute;inset:0;z-index:4;background:transparent;border:0;padding:0;cursor:zoom-in;border-radius:2px}
+.doc-zoom:hover ~ .doc-hint,.doc-zoom:focus-visible ~ .doc-hint{opacity:1}
+.doc-hint{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%);opacity:0;transition:opacity .18s;pointer-events:none;background:rgba(7,23,47,.9);color:#fff;font-size:.8rem;font-weight:700;padding:10px 16px;border-radius:3px;white-space:nowrap}
+.doc figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-top:20px;padding-top:12px;border-top:1px solid var(--rule-strong);font-size:.78rem;color:var(--ink-50);max-width:520px;margin-inline:auto}
+.doc figcaption b{color:var(--ink-70);font-weight:700}
+.doc figcaption button{font:inherit;font-size:.78rem;font-weight:700;color:var(--blue);background:none;border:0;border-bottom:1px solid rgba(29,79,216,.4);padding:0 0 1px;cursor:pointer;min-height:32px}
 
-/* ---------- report sheet (idle + live diagnosis) ---------- */
-.sheet{position:relative;background:var(--sheet);border:1px solid var(--rule-strong);border-top:3px solid var(--ink);border-radius:2px;padding:26px 28px 24px;box-shadow:0 30px 56px -38px rgba(11,25,48,.55)}
+/* ---------- instrument sheet (idle + live diagnosis) ---------- */
+.sheet{position:relative;background:var(--sheet);border:1px solid var(--rule-strong);border-top:2px solid var(--ink);border-radius:2px;padding:22px 24px 20px;box-shadow:0 24px 44px -36px rgba(10,24,48,.5);max-width:520px;margin:26px auto 0}
 .sheet-top,.report-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.72rem}
 .sheet-tag,.tag{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--blue);letter-spacing:.01em}
 .sheet-tag::before,.tag::before{content:"";width:7px;height:7px;background:var(--blue)}
 .sheet-date,.report-date{font-family:var(--mono);font-size:.7rem;color:var(--ink-50)}
-.sheet-subject,.qc-head{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule)}
-.sheet-subject strong,.qc-head strong{display:block;font-size:1.16rem;font-weight:800;letter-spacing:-.025em;line-height:1.4;word-break:break-all}
-.sheet-subject span,.qc-head span{display:block;margin-top:6px;font-size:.79rem;color:var(--ink-50);line-height:1.6}
+.sheet-subject,.qc-head{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.sheet-subject strong,.qc-head strong{display:block;font-size:1.02rem;font-weight:800;letter-spacing:-.025em;line-height:1.45;word-break:break-all}
+.sheet-subject span,.qc-head span{display:block;margin-top:5px;font-size:.78rem;color:var(--ink-50);line-height:1.6}
 
-.scores{margin:20px 0 0;display:grid;gap:16px}
-.score{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding-bottom:13px;--w:0%}
+.qc-idle{margin:16px 0 0;border-top:1px solid var(--rule)}
+.qc-idle li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.82rem;line-height:1.6;color:var(--ink-70)}
+.qc-idle li span:last-child{font-family:var(--mono);font-size:.72rem;color:var(--ink-50);white-space:nowrap}
+
+.scores{margin:18px 0 0;display:grid;gap:14px}
+.score{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding-bottom:11px;--w:0%}
 .score dt{font-size:.72rem;font-weight:600;color:var(--ink-50);letter-spacing:.04em}
 .score dd{margin:0;text-align:right;font-family:var(--mono);font-weight:600;line-height:1.1;white-space:nowrap}
-.score dd b{font-size:1.5rem;letter-spacing:-.04em}
+.score dd b{font-size:1.4rem;letter-spacing:-.04em}
 .score dd span{font-size:.7rem;color:var(--ink-50);margin-left:2px}
-.score::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#E7ECF5}
-.score::before{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--blue);z-index:1;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.score::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#E7ECF5}
+.score::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:var(--blue);z-index:1;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-.sheet-h{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:.7rem;font-weight:700;color:var(--ink-50);letter-spacing:.04em}
-.findings{margin-top:10px;display:grid;gap:10px}
+.sheet-h{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:.7rem;font-weight:700;color:var(--ink-50);letter-spacing:.04em}
+.findings{margin-top:10px;display:grid;gap:9px}
 .findings li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;font-size:.83rem;line-height:1.65;color:var(--ink-70)}
 .findings li::before{content:"";width:7px;height:7px;margin-top:8px;background:#8A97AE}
 .findings li.warn::before{background:var(--warn)}
 .findings li.good::before{background:var(--pass)}
 .findings b{color:var(--ink);font-weight:700}
-.sheet-foot,.report-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:.75rem;color:var(--ink-50);line-height:1.65}
+.sheet-foot,.report-foot{margin-top:16px;padding-top:11px;border-top:1px solid var(--rule);font-size:.75rem;color:var(--ink-50);line-height:1.65}
 
 /* live result states */
-.qc-verdict{margin-top:16px;padding:12px 14px;border-left:3px solid var(--blue);background:var(--blue-soft);font-size:.88rem;line-height:1.6;color:var(--ink)}
+.qc-verdict{margin-top:14px;padding:11px 13px;border-left:3px solid var(--blue);background:var(--blue-soft);font-size:.86rem;line-height:1.6;color:var(--ink)}
 .qc-verdict.bad{border-color:var(--warn);background:#FBEDEA}
 .qc-verdict.ok{border-color:var(--pass);background:#EAF5F1}
 .qc-verdict b{font-weight:700}
-.qc-ctas{display:grid;gap:8px;margin-top:18px}
-.qc-ctas .btn{width:100%;font-size:.88rem;min-height:46px;padding:11px 14px;text-align:center}
+.qc-ctas{display:grid;gap:8px;margin-top:16px}
+.qc-ctas .btn{width:100%;font-size:.86rem;min-height:44px;padding:10px 14px;text-align:center}
 .qc-note{margin-top:14px;font-size:.8rem;line-height:1.65;color:var(--ink-70)}
 .qc-note b{color:var(--ink)}
-.qc-steps{margin-top:16px;display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:15px}
+.qc-steps{margin-top:14px;display:grid;gap:9px;border-top:1px solid var(--rule);padding-top:14px}
 .qc-steps li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;font-size:.82rem;color:var(--ink-50);line-height:1.55}
 .qc-steps li::before{content:"";width:11px;height:11px;margin-top:3px;border-radius:50%;border:2px solid var(--rule-strong);border-top-color:var(--blue);animation:qc-spin .85s linear infinite}
 .qc-steps li.done{color:var(--ink-70)}
 .qc-steps li.done::before{animation:none;border-color:rgba(12,107,82,.45);background:radial-gradient(circle,var(--pass) 0 3px,transparent 4px)}
 .qc-steps li.done.fail::before{border-color:rgba(176,52,28,.5);background:radial-gradient(circle,var(--warn) 0 3px,transparent 4px)}
 @keyframes qc-spin{to{transform:rotate(360deg)}}
-.qc-again{margin-top:12px;font-size:.76rem;color:var(--ink-50)}
+.qc-again{margin-top:11px;font-size:.76rem;color:var(--ink-50)}
 .qc-again button{font:inherit;font-weight:600;color:var(--blue);background:none;border:0;border-bottom:1px solid rgba(29,79,216,.4);padding:0 0 1px;cursor:pointer;min-height:32px}
+
+/* ---------- measurement band ---------- */
+.measure{background:var(--sheet);border-bottom:1px solid var(--rule-strong)}
+.measure-in{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:0 30px;padding:30px 0 32px}
+.measure-label{font-size:.78rem;line-height:1.6;color:var(--ink-50)}
+.measure-label h2{display:block;font-size:.88rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.5}
+.measure-label span{display:block;margin-top:4px}
+.meas{border-left:1px solid var(--rule);padding-left:18px}
+.meas code{display:block;font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.meas b{display:block;margin-top:7px;font-size:.9rem;font-weight:700;letter-spacing:-.015em;line-height:1.45}
+.meas p{margin-top:4px;font-size:.78rem;line-height:1.65;color:var(--ink-50)}
+.measure-foot{padding:0 0 22px;font-size:.75rem;color:var(--ink-50);line-height:1.7}
 
 /* ---------- section shell ---------- */
 .section{padding:var(--sec) 0;border-bottom:1px solid var(--rule-strong)}
@@ -181,69 +219,80 @@ section[id]{scroll-margin-top:96px}
 .rail b{display:block;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--blue);letter-spacing:.02em}
 .rail span{display:block;margin-top:8px;font-size:.88rem;font-weight:700;color:var(--ink-70);letter-spacing:-.01em}
 .body{min-width:0}
-.sec-head h2{text-wrap:balance;font-size:clamp(1.62rem,2.7vw,2.2rem);line-height:1.38;letter-spacing:-.035em;font-weight:800;max-width:19em}
-.sec-head p{text-wrap:pretty;margin-top:18px;max-width:32em;font-size:1rem;line-height:1.85;color:var(--ink-70)}
+.sec-head h2{text-wrap:balance;font-size:clamp(1.6rem,2.6vw,2.15rem);line-height:1.38;letter-spacing:-.038em;font-weight:800;max-width:19em}
+.sec-head p{text-wrap:pretty;margin-top:16px;max-width:32em;font-size:1rem;line-height:1.85;color:var(--ink-70)}
 
 /* ---------- 01 problems ---------- */
-.problems{margin-top:46px;border-top:1px solid var(--ink)}
-.problem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:28px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--rule)}
+.problems{margin-top:42px;border-top:1px solid var(--ink)}
+.problem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:28px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--rule)}
 .problem dt{font-size:.76rem;font-weight:700;color:var(--ink-50);letter-spacing:.02em}
-.problem dd{margin:0;text-wrap:balance;font-size:clamp(1.06rem,1.6vw,1.3rem);font-weight:700;line-height:1.6;letter-spacing:-.02em}
+.problem dd{margin:0;text-wrap:balance;font-size:clamp(1.04rem,1.6vw,1.26rem);font-weight:700;line-height:1.6;letter-spacing:-.02em}
 
 /* ---------- 02 areas ---------- */
-.areas{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--ink)}
-.area{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:24px 0 26px;border-bottom:1px solid var(--rule)}
+.areas{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--ink)}
+.area{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
 .area .no{grid-column:1;grid-row:1;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--blue);padding-top:5px}
-.area h3{grid-column:2;font-size:1.04rem;font-weight:700;line-height:1.5;letter-spacing:-.015em}
-.area p{grid-column:2;margin-top:6px;font-size:.86rem;line-height:1.7;color:var(--ink-50)}
-.area-note{margin-top:34px;font-size:.9rem;line-height:1.85;color:var(--ink-70);max-width:34em}
+.area h3{grid-column:2;font-size:1.02rem;font-weight:700;line-height:1.5;letter-spacing:-.015em}
+.area p{grid-column:2;margin-top:5px;font-size:.85rem;line-height:1.7;color:var(--ink-50)}
+.area-note{margin-top:30px;font-size:.9rem;line-height:1.85;color:var(--ink-70);max-width:34em}
 .area-note b{color:var(--ink);font-weight:700}
 
-/* ---------- 03 services ---------- */
-.products{margin-top:44px;border-top:1px solid var(--ink)}
-.product{display:grid;grid-template-columns:minmax(0,278px) minmax(0,1fr);gap:18px 56px;padding:42px 0 44px;border-bottom:1px solid var(--rule)}
-.product-no{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--blue);letter-spacing:.02em}
-.product h3{margin-top:10px;font-size:1.26rem;font-weight:800;letter-spacing:-.03em;line-height:1.4}
-.product-desc{text-wrap:pretty;margin-top:12px;font-size:.9rem;line-height:1.75;color:var(--ink-70);max-width:24em}
-.product-state{display:inline-block;margin-top:16px;padding:3px 8px;border:1px solid currentColor;border-radius:2px;font-size:.7rem;font-weight:700;color:var(--pass);line-height:1.5}
-.product-state.pending{color:var(--gold)}
-.product .text-link{display:flex;width:fit-content;margin-top:10px;font-size:.85rem}
-.nav-full{display:inline}
-.tiers{list-style:none}
-.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
-.tier:first-child{padding-top:0}
-.tier:last-child{border-bottom:0;padding-bottom:0}
-.tier-name{grid-column:1;grid-row:1;font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--ink-50)}
+/* ---------- 03 plans ---------- */
+.plans{margin-top:38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--rule-strong);padding:22px 20px 20px}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan-no{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.plan-state{padding:2px 7px;border:1px solid currentColor;border-radius:2px;font-size:.68rem;font-weight:700;color:var(--pass);line-height:1.6;white-space:nowrap}
+.plan-state.pending{color:var(--gold)}
+.plan h3{margin-top:12px;font-size:1.16rem;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.plan-desc{margin-top:8px;font-size:.86rem;line-height:1.7;color:var(--ink-70);min-height:3.4em}
+.plan-specs{margin-top:16px;border-top:1px solid var(--rule)}
+.plan-specs>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.8rem;line-height:1.55}
+.plan-specs dt{color:var(--ink-50);font-weight:600}
+.plan-specs dd{margin:0;color:var(--ink-70);font-weight:500}
+.tiers{margin-top:16px}
+.tier{padding:11px 0;border-bottom:1px solid var(--rule)}
+.tier:last-child{border-bottom:0;padding-bottom:2px}
+.tier-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px}
+.tier-name{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--ink-50)}
 .tier.entry .tier-name{color:var(--blue)}
-.tier-spec{grid-column:1/-1;grid-row:2;margin-top:3px;font-size:.85rem;line-height:1.65;color:var(--ink-70)}
-.tier-price{grid-column:2;grid-row:1;align-self:baseline;padding-right:4px;font-family:var(--mono);font-size:1.05rem;font-weight:600;letter-spacing:-.03em;text-align:right;white-space:nowrap}
-.tier-price small{font-family:"Pretendard",sans-serif;font-size:.72rem;font-weight:600;color:var(--ink-50);margin-left:1px}
-.tier.entry{box-shadow:inset 3px 0 0 var(--blue);padding-left:14px;background:#F7F9FD}
-.tier-flag{display:inline-block;margin-left:6px;font-family:"Pretendard",sans-serif;font-size:.66rem;font-weight:700;color:var(--blue);vertical-align:middle}
-.product-note{grid-column:2;margin-top:16px;font-size:.76rem;line-height:1.75;color:var(--ink-50)}
-.price-note{margin-top:32px;font-size:.85rem;line-height:1.9;color:var(--ink-50);max-width:40em}
+.tier-flag{margin-left:5px;font-family:"Pretendard",sans-serif;font-size:.64rem;font-weight:700;color:var(--blue);vertical-align:middle}
+.tier-price{font-family:var(--mono);font-size:1rem;font-weight:600;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.tier-price small{font-family:"Pretendard",sans-serif;font-size:.7rem;font-weight:600;color:var(--ink-50);letter-spacing:0}
+.tier-spec{display:block;margin-top:2px;font-size:.8rem;line-height:1.6;color:var(--ink-70)}
+.tier.entry{box-shadow:inset 2px 0 0 var(--blue);padding-left:12px;background:#F7F9FD;margin-left:-12px;padding-right:8px}
+.plan-note{margin-top:12px;font-size:.72rem;line-height:1.6;color:var(--ink-50)}
+.plan-foot{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}
+.plan-foot a{font-size:.82rem;font-weight:700;color:var(--blue);min-height:40px;display:inline-flex;align-items:center;border-bottom:1px solid rgba(29,79,216,.3)}
+.plan-foot a:hover{border-color:var(--blue)}
+.plan-foot a.k-a{color:var(--ink-70);border-bottom-color:var(--rule-strong)}
+.plan-foot a.k-a:hover{color:var(--ink);border-color:var(--ink)}
+.plan-foot .k-wait{font-size:.78rem;color:var(--ink-50)}
+.price-note{margin-top:28px;font-size:.85rem;line-height:1.9;color:var(--ink-50);max-width:40em}
 .price-note strong{color:var(--ink-70)}
 
 /* ---------- 04 report preview ---------- */
-.pv{margin-top:40px}
+.pv{margin-top:36px}
 .pv-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.pv-tabs button{font:inherit;font-size:.9rem;font-weight:700;color:var(--ink-50);background:transparent;border:1px solid var(--rule-strong);border-radius:3px;padding:11px 16px;cursor:pointer;letter-spacing:-.01em;transition:background .18s,color .18s,border-color .18s}
+.pv-tabs button{font:inherit;font-size:.88rem;font-weight:700;color:var(--ink-50);background:transparent;border:1px solid var(--rule-strong);border-radius:3px;padding:10px 15px;cursor:pointer;letter-spacing:-.01em;transition:background .18s,color .18s,border-color .18s}
 .pv-tabs button:hover{color:var(--ink);border-color:var(--ink-50)}
 .pv-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.pv-panel{display:grid;grid-template-columns:336px minmax(0,1fr);gap:56px;align-items:start;margin-top:36px}
+.pv-panel{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:start;margin-top:32px}
 .pv-panel[hidden]{display:none}
-.pv-cover{margin:0}
-.pv-cover img{width:100%;border:1px solid var(--rule-strong);box-shadow:0 32px 56px -34px rgba(11,25,48,.6)}
-.pv-cover figcaption{margin-top:12px;font-size:.74rem;color:var(--ink-50)}
-.pv-body{padding-top:6px}
-.pv-kicker{font-size:.76rem;font-weight:700;color:var(--blue);letter-spacing:.02em}
-.pv-body h3{margin-top:12px;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:800;letter-spacing:-.03em;line-height:1.4}
-.pv-desc{margin-top:14px;font-size:.98rem;line-height:1.8;color:var(--ink-70);max-width:26em}
-.pv-list{margin-top:24px;display:grid;gap:10px;max-width:26em}
-.pv-list li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;font-size:.9rem;line-height:1.7;color:var(--ink-70);padding-bottom:10px;border-bottom:1px solid var(--rule)}
-.pv-list li::before{content:"";width:8px;height:1px;background:var(--blue);margin-top:12px}
-.pv-open{margin-top:28px}
-.pv-note{margin-top:34px;font-size:.82rem;line-height:1.8;color:var(--ink-50);max-width:34em}
+.pv-docs{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}
+.pv-docs figure{margin:0}
+.pv-docs img{width:100%;border:1px solid var(--rule-strong);box-shadow:0 26px 44px -32px rgba(10,24,48,.6)}
+.pv-docs figcaption{margin-top:9px;font-family:var(--mono);font-size:.68rem;color:var(--ink-50)}
+.pv-body{padding-top:4px}
+.pv-kicker{font-size:.76rem;font-weight:700;color:var(--blue);letter-spacing:.01em}
+.pv-body h3{margin-top:10px;font-size:clamp(1.3rem,1.9vw,1.62rem);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.pv-desc{margin-top:12px;font-size:.95rem;line-height:1.8;color:var(--ink-70);max-width:26em}
+.pv-spec{margin-top:20px;border-top:1px solid var(--ink);max-width:26em}
+.pv-spec>div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.82rem;line-height:1.6}
+.pv-spec dt{color:var(--ink-50);font-weight:600}
+.pv-spec dd{margin:0;color:var(--ink-70)}
+.pv-open{margin-top:22px}
+.pv-note{margin-top:30px;font-size:.82rem;line-height:1.8;color:var(--ink-50);max-width:36em}
 
 /* preview modal */
 .pv-modal{position:fixed;inset:0;margin:auto;width:min(1240px,96vw);max-height:94vh;padding:0;border:1px solid var(--rule-strong);border-radius:4px;background:var(--sheet);color:var(--ink);box-shadow:0 40px 90px -40px rgba(3,10,25,.7);overflow:hidden;display:none}
@@ -254,7 +303,7 @@ section[id]{scroll-margin-top:96px}
 .pv-modal-tools{display:flex;align-items:center;gap:14px}
 .pv-orig{font-size:.8rem;font-weight:600;color:var(--blue);border-bottom:1px solid rgba(29,79,216,.35);min-height:32px;display:inline-flex;align-items:center}
 .pv-close{width:40px;height:40px;border:1px solid var(--rule-strong);border-radius:3px;background:transparent;font-size:1rem;line-height:1;color:var(--ink);cursor:pointer}
-.pv-close:hover{background:rgba(11,25,48,.05)}
+.pv-close:hover{background:rgba(10,24,48,.05)}
 .pv-modal-body{display:flex;justify-content:center;gap:24px;padding:22px;overflow:auto;flex:1 1 auto;align-items:flex-start}
 .pv-modal-body figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 .pv-modal-body img{width:auto;max-width:100%;max-height:calc(94vh - 240px);border:1px solid var(--rule);background:#fff}
@@ -270,8 +319,8 @@ section[id]{scroll-margin-top:96px}
 .film-in{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"head phone" "points phone";grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
 .film-head{grid-area:head}
 .film-points-wrap{grid-area:points;margin-top:32px}
-.film h2{font-size:clamp(1.62rem,2.7vw,2.2rem);line-height:1.38;letter-spacing:-.035em;font-weight:800;color:#fff}
-.film .intro{margin-top:18px;max-width:28em;font-size:1rem;line-height:1.85;color:#B9C7DE}
+.film h2{font-size:clamp(1.6rem,2.6vw,2.15rem);line-height:1.38;letter-spacing:-.038em;font-weight:800;color:#fff}
+.film .intro{margin-top:16px;max-width:28em;font-size:1rem;line-height:1.85;color:#B9C7DE}
 .film-points{border-top:1px solid var(--navy-line);max-width:32em}
 .film-points li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.11);font-size:.9rem;line-height:1.65;color:#D5E0F2}
 .film-points time{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--gold-fill);padding-top:2px}
@@ -282,59 +331,66 @@ section[id]{scroll-margin-top:96px}
 .film-cap{margin-top:12px;font-size:.74rem;color:#93A6C4;text-align:center}
 
 /* ---------- 06 process ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--ink)}
-.step{padding:22px 24px 0 0}
-.step+.step{border-left:1px solid var(--rule);padding-left:24px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border-top:1px solid var(--ink)}
+.step{padding:20px 22px 0 0}
+.step+.step{border-left:1px solid var(--rule);padding-left:22px}
 .step .n{font-family:var(--mono);font-size:.76rem;font-weight:600;color:var(--blue)}
-.step h3{margin-top:12px;font-size:1rem;font-weight:700;letter-spacing:-.02em}
-.step p{margin-top:8px;font-size:.86rem;line-height:1.75;color:var(--ink-70)}
+.step h3{margin-top:10px;font-size:.98rem;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+.step p{margin-top:6px;font-size:.84rem;line-height:1.75;color:var(--ink-70)}
+.reassure{margin-top:38px;border:1px solid var(--rule-strong);background:var(--sheet);padding:26px 26px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:18px 44px;align-items:start}
+.reassure .r-kicker{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.reassure h3{margin-top:8px;font-size:1.16rem;font-weight:800;letter-spacing:-.03em;line-height:1.45}
+.reassure p{margin-top:10px;font-size:.86rem;line-height:1.8;color:var(--ink-70)}
+.reassure ul{border-top:1px solid var(--rule)}
+.reassure li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.84rem;line-height:1.65;color:var(--ink-70)}
+.reassure li b{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--ink-50);padding-top:3px}
 
 /* ---------- 07 cases ---------- */
-.cases{margin-top:42px;border-top:1px solid var(--ink)}
-.case{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;padding:34px 0;border-bottom:1px solid var(--rule);align-items:start}
+.cases{margin-top:38px;border-top:1px solid var(--ink)}
+.case{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;padding:32px 0;border-bottom:1px solid var(--rule);align-items:start}
 .case figure{margin:0;border:1px solid var(--rule-strong);background:var(--sheet)}
 .case img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top}
-.case-meta{font-size:.74rem;font-weight:600;color:var(--ink-50);letter-spacing:.01em}
-.case h3{margin-top:8px;font-size:1.16rem;font-weight:800;letter-spacing:-.025em;line-height:1.45}
-.case .desc{text-wrap:pretty;margin-top:10px;font-size:.92rem;line-height:1.75;color:var(--ink-70);max-width:32em}
-.case-scores{display:flex;gap:36px;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);max-width:420px}
+.case-meta{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--ink-50);letter-spacing:.01em}
+.case h3{margin-top:8px;font-size:1.14rem;font-weight:800;letter-spacing:-.025em;line-height:1.45}
+.case .desc{text-wrap:pretty;margin-top:9px;font-size:.9rem;line-height:1.75;color:var(--ink-70);max-width:32em}
+.case-scores{display:flex;gap:36px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);max-width:420px}
 .case-scores dt{font-size:.68rem;font-weight:600;color:var(--ink-50);letter-spacing:.05em}
-.case-scores dd{margin:2px 0 0;font-family:var(--mono);font-size:1.24rem;font-weight:600;letter-spacing:-.04em;line-height:1.2}
+.case-scores dd{margin:2px 0 0;font-family:var(--mono);font-size:1.22rem;font-weight:600;letter-spacing:-.04em;line-height:1.2}
 .case-scores dd small{font-size:.66rem;font-weight:400;color:var(--ink-50)}
-.note{margin-top:24px;font-size:.8rem;line-height:1.75;color:var(--ink-50)}
+.note{margin-top:22px;font-size:.8rem;line-height:1.75;color:var(--ink-50)}
 
 /* ---------- 08 faq ---------- */
-.faq{margin-top:38px;border-top:1px solid var(--ink)}
+.faq{margin-top:34px;border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:start;padding:22px 0;cursor:pointer;font-size:.98rem;font-weight:700;line-height:1.6;letter-spacing:-.015em;list-style:none}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:start;padding:21px 0;cursor:pointer;font-size:.96rem;font-weight:700;line-height:1.6;letter-spacing:-.015em;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:var(--mono);font-size:1.2rem;font-weight:400;color:var(--blue);line-height:1.2;text-align:center;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq summary:hover{color:var(--blue)}
-.faq .a{text-wrap:pretty;padding:0 2px 24px;max-width:38em;font-size:.92rem;line-height:1.9;color:var(--ink-70)}
+.faq .a{text-wrap:pretty;padding:0 2px 22px;max-width:38em;font-size:.9rem;line-height:1.9;color:var(--ink-70)}
 .faq .a strong{color:var(--ink)}
 
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:start}
 .about h2{font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.4;letter-spacing:-.03em;font-weight:800}
-.about p{margin-top:20px;font-size:.98rem;line-height:1.95;color:var(--ink-70);max-width:30em}
+.about p{margin-top:18px;font-size:.96rem;line-height:1.95;color:var(--ink-70);max-width:30em}
 .facts{margin:0}
-.facts>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:.86rem;line-height:1.65}
+.facts>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:.85rem;line-height:1.65}
 .facts>div:first-child{border-top:1px solid var(--ink)}
 .facts dt{color:var(--ink-50);font-weight:600}
 .facts dd{margin:0;color:var(--ink);font-weight:500}
 
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:56px;align-items:start;background:var(--navy);color:#F2F6FC;padding:52px 46px;border-radius:3px}
-.contact .kicker{font-size:.76rem;font-weight:700;color:var(--gold-fill)}
-.contact h2{margin-top:14px;font-size:clamp(1.5rem,2.5vw,2.05rem);line-height:1.4;letter-spacing:-.03em;font-weight:800;color:#fff;max-width:16em}
-.contact p{margin-top:16px;font-size:.96rem;line-height:1.85;color:#B9C7DE;max-width:30em}
-.contact .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.contact .kicker{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--gold-fill)}
+.contact h2{margin-top:12px;font-size:clamp(1.5rem,2.5vw,2.05rem);line-height:1.4;letter-spacing:-.03em;font-weight:800;color:#fff;max-width:16em}
+.contact p{margin-top:14px;font-size:.95rem;line-height:1.85;color:#B9C7DE;max-width:30em}
+.contact .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .contact .btn-primary{background:var(--gold-fill);border-color:var(--gold-fill);color:#0B1930}
 .contact .btn-primary:hover{background:#F7C358;border-color:#F7C358}
 .contact .btn-ghost{color:#EEF3FA;border-color:rgba(255,255,255,.4)}
 .contact .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
-.contact small{display:block;margin-top:22px;font-size:.75rem;line-height:1.7;color:#93A6C4}
+.contact small{display:block;margin-top:20px;font-size:.75rem;line-height:1.7;color:#93A6C4}
 .contact-facts{margin:0;border-top:1px solid rgba(255,255,255,.28)}
 .contact-facts>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.82rem;line-height:1.6}
 .contact-facts dt{color:#93A6C4}
@@ -354,10 +410,11 @@ section[id]{scroll-margin-top:96px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
-  .hero-in{gap:48px}
-  .product{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px 40px}
-  .pv-panel{gap:40px;grid-template-columns:270px minmax(0,1fr)}
+  .hero-in{gap:40px}
   .shell{gap:48px}
+  .plans{gap:16px}
+  .pv-panel{gap:36px}
+  .reassure{gap:18px 32px}
 }
 @media (max-width:960px){
   :root{--pad:20px;--sec:72px}
@@ -371,72 +428,78 @@ section[id]{scroll-margin-top:96px}
   .nav::-webkit-scrollbar{display:none}
   .nav a{padding:10px 0}
   .head-cta{margin-left:auto;padding:9px 13px}
-  .hero{padding:48px 0 68px}
-  .hero-in{grid-template-columns:1fr;gap:48px}
-  .hero .lead{font-size:1.06rem}
-  .hero-specs{max-width:none}
-  .sheet{max-width:560px}
-  .shell{grid-template-columns:1fr;gap:26px}
+  .hero{padding:44px 0 60px}
+  .hero-in{grid-template-columns:1fr;gap:44px}
+  .hero .lead{font-size:1.04rem}
+  .trust,.check{max-width:none}
+  .doc-sheets{max-width:480px}
+  .doc figcaption{max-width:480px}
+  .measure-in{grid-template-columns:1fr 1fr;gap:0 28px;row-gap:22px}
+  .measure-label{grid-column:1/-1}
+  .meas:nth-child(2),.meas:nth-child(4){border-left:0;padding-left:0}
+  .shell{grid-template-columns:1fr;gap:24px}
   .rail{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
   .rail span{margin-top:0}
   .rail b{font-size:.76rem}
   .areas{column-gap:40px}
+  .plans{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr;gap:0}
   .step:nth-child(3){border-left:0;padding-left:0}
-  .step:nth-child(n+3){margin-top:26px}
-  .pv-panel{grid-template-columns:260px minmax(0,1fr);gap:36px}
+  .step:nth-child(n+3){margin-top:24px}
+  .pv-panel{grid-template-columns:1fr;gap:30px}
+  .pv-docs{max-width:520px}
   .case{grid-template-columns:260px minmax(0,1fr);gap:28px}
-  .about{grid-template-columns:1fr;gap:32px}
+  .about{grid-template-columns:1fr;gap:30px}
   .film-in{grid-template-columns:1fr;grid-template-areas:"head" "phone" "points";gap:32px}
   .film-points-wrap{margin-top:0}
   .phone{max-width:270px}
-  .contact{grid-template-columns:1fr;gap:32px;padding:40px 28px}
+  .contact{grid-template-columns:1fr;gap:30px;padding:40px 28px}
   .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
   .foot-grid>div:first-child{grid-column:1/-1}
+  .reassure{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .check-form{flex-wrap:wrap}
   .check-form input{flex:1 1 100%;padding:9px 10px 11px}
   .check-form .btn{width:100%}
-  .problem{grid-template-columns:1fr;gap:6px;padding:24px 0}
+  .problem{grid-template-columns:1fr;gap:6px;padding:22px 0}
   .problem dt{font-size:.72rem}
   .areas{grid-template-columns:1fr}
-  .area{padding:20px 0 22px}
-  .product{grid-template-columns:1fr;gap:20px;padding:34px 0 36px}
-  .product-desc{max-width:none}
-  .product-note{grid-column:1}
-  .tier{grid-template-columns:minmax(0,1fr) auto}
-  .tier-price{font-size:1rem}
+  .area{padding:18px 0 20px}
+  .plans{grid-template-columns:1fr;gap:16px}
+  .plan-desc{min-height:0}
   .steps{grid-template-columns:1fr}
-  .step+.step{border-left:0;padding-left:0;margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
-  .step:nth-child(n+3){margin-top:22px}
-  .pv-panel{grid-template-columns:1fr;gap:28px}
-  .pv-cover{max-width:300px}
-  .pv-body{padding-top:0}
-  .pv-list{margin-top:20px}
+  .step+.step{border-left:0;padding-left:0;margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
+  .step:nth-child(n+3){margin-top:20px}
+  .pv-docs{grid-template-columns:1fr;gap:14px}
+  .pv-open{width:100%}
   .pv-modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0}
   .pv-modal-body{flex-direction:column;align-items:center;justify-content:flex-start;padding:16px;gap:20px}
   .pv-modal-body img{max-height:calc(100dvh - 220px)}
   .pv-modal-head{padding:12px 16px}
   .pv-modal-foot{padding:10px 16px}
-  .case{grid-template-columns:1fr;gap:20px}
+  .case{grid-template-columns:1fr;gap:18px}
   .case figure{max-width:400px}
   .case-scores{gap:28px;max-width:none}
   .foot-grid{grid-template-columns:1fr}
   .contact .btn{width:100%}
+  .reassure{padding:22px 20px}
+  .reassure li{grid-template-columns:62px minmax(0,1fr)}
 }
 @media (max-width:560px){
-  .hero h1{text-wrap:balance;font-size:clamp(1.95rem,8.4vw,2.4rem)}
+  .hero h1{text-wrap:balance;font-size:clamp(1.9rem,8.2vw,2.3rem)}
   .br-lg{display:none}
-  .eyebrow{font-size:.72rem;letter-spacing:.1em}
-  .hero-specs{grid-template-columns:1fr;gap:0}
-  .hero-specs>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
-  .hero-specs dt{font-size:.78rem}
-  .hero-specs dd{margin-top:0}
+  .eyebrow{font-size:.76rem}
+  .doc-tag.t1{left:-6px;top:33%}
+  .doc-tag.t2{left:-6px}
   .sheet{padding:20px 18px 18px}
-  .pv-tabs button{flex:1 1 auto;padding:10px 12px;font-size:.84rem}
-  .faq summary{font-size:.94rem;padding:20px 0}
-  .contact{padding:34px 22px}
+  .measure-in{grid-template-columns:1fr;gap:0}
+  .measure-label{margin-bottom:6px}
+  .meas{border-left:0;padding-left:0;padding:14px 0;border-top:1px solid var(--rule)}
+  .meas:nth-child(2){border-top:0}
+  .pv-tabs button{flex:1 1 auto;padding:9px 10px;font-size:.8rem}
+  .faq summary{font-size:.92rem;padding:19px 0}
+  .contact{padding:32px 22px}
 }
 .film :focus-visible,.contact :focus-visible,.phone a:focus-visible{outline-color:var(--gold-fill)}
 @media (prefers-reduced-motion:reduce){
@@ -633,11 +696,17 @@ section[id]{scroll-margin-top:96px}
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow">SEO · GEO · CRO</p>
-      <h1 id="hero-title">검색에 안 보이는 이유를,<br class="br-lg"> 7개 영역으로 확정합니다</h1>
+      <p class="eyebrow">니니즈SEO — SEO · GEO · CRO 진단 스튜디오</p>
+      <h1 id="hero-title">검색에 안 보이는 이유를,<br class="br-lg"> <span class="num">7</span>개 영역으로 확정합니다</h1>
       <p class="lead">
         공개된 페이지만 읽고, <strong>지금 어디서 밀리는지</strong>를 문서로 확정합니다.
       </p>
+
+      <ul class="trust">
+        <li><div><b>공개 URL만 진단 · 관리자 권한 불필요</b><span>누구나 열 수 있는 페이지에서만 확인합니다. 계정·FTP·DB를 요청하지 않습니다.</span></div></li>
+        <li><div><b>크몽 안전결제 · PDF 리포트 납품</b><span>결제와 계약은 크몽에서, 결과물은 PDF 리포트와 표 원본으로 드립니다.</span></div></li>
+        <li><div><b>순위·노출 확약 없는 실측 근거</b><span>순위와 AI 인용을 약속하지 않고, 잰 값과 그 근거만 적습니다.</span></div></li>
+      </ul>
 
       <div class="check" id="check">
         <label for="qc-url">진단할 홈페이지 주소</label>
@@ -657,36 +726,74 @@ section[id]{scroll-margin-top:96px}
         <a href="#services">상품과 가격</a>
         <a href="mailto:social4841@gmail.com?subject=%5B%EB%8B%88%EB%8B%88%EC%A6%88SEO%5D%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">이메일 문의</a>
       </div>
-
-      <dl class="hero-specs">
-        <div><dt>근거</dt><dd>공개된 페이지</dd></div>
-        <div><dt>기간</dt><dd>3~21영업일</dd></div>
-        <div><dt>확약</dt><dd>순위·노출 없음</dd></div>
-      </dl>
     </div>
 
-    <aside class="sheet" id="qc-card" aria-live="polite" aria-label="3초 무료 진단 결과">
-      <div class="sheet-top">
-        <span class="sheet-tag">표본 리포트</span>
-        <span class="sheet-date">2026. 12. 03.</span>
+    <div class="doc-col">
+      <figure class="doc">
+        <div class="doc-sheets">
+          <img class="doc-page" src="assets/report-preview-1-page.webp" width="760" height="1062" decoding="async" alt="검색 진단 리포트 1쪽 예시 — 이 리포트에 담긴 것">
+          <img class="doc-cover" src="assets/report-preview-1-cover.webp" width="760" height="1062" fetchpriority="high" decoding="async" alt="검색 진단 리포트 표지 예시 — A지역 정형외과의원, 종합 61점">
+          <span class="doc-tag t1">PDF · A4</span>
+          <span class="doc-tag t2">공개 26쪽 실측</span>
+          <button class="doc-zoom" type="button" data-open="1" aria-label="리포트 표지와 1쪽 크게 보기"></button>
+          <span class="doc-hint" aria-hidden="true">표지와 1쪽 크게 보기</span>
+        </div>
+        <figcaption>
+          <span><b>표지와 1쪽</b> — 실제 납품물 그대로 · LCP · JSON-LD · GEO 측정</span>
+          <button type="button" data-open="1">크게 보기</button>
+        </figcaption>
+      </figure>
+
+      <aside class="sheet" id="qc-card" aria-live="polite" aria-label="3초 무료 진단 결과">
+        <div class="report-top">
+          <span class="tag">무료 3초 진단</span>
+          <span class="report-date">대기 중</span>
+        </div>
+        <div class="qc-head">
+          <strong>주소를 넣으면 바로 잽니다</strong>
+          <span>공개된 첫 페이지 1장 · robots.txt</span>
+        </div>
+        <ul class="qc-idle">
+          <li><span>AI 검색 봇 허용 여부</span><span>GPTBot · ClaudeBot 외</span></li>
+          <li><span>제목 · 설명 · H1 · 대표주소</span><span>4항목</span></li>
+          <li><span>전화 · 예약 · 문의 동선</span><span>3항목</span></li>
+        </ul>
+        <p class="sheet-foot">회원가입·결제 없이 확인하고, 결과는 이 자리에 바로 나옵니다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- MEASUREMENT BAND -->
+<section class="measure" aria-labelledby="measure-title">
+  <div class="wrap">
+    <div class="measure-in">
+      <div class="measure-label">
+        <h2 id="measure-title">측정 기준</h2>
+        <span>네 가지 실측을 같은 조건으로 돌리고, 그 조건도 리포트에 적습니다.</span>
       </div>
-      <div class="sheet-subject">
-        <strong>A지역 피부과의원</strong>
-        <span>공개 페이지 26개 · SEO · GEO · CRO</span>
+      <div class="meas">
+        <code>M-01</code>
+        <b>Google Lighthouse</b>
+        <p>모바일 4G 스로틀에서 LCP·CLS·TBT를 다시 잽니다.</p>
       </div>
-      <dl class="scores">
-        <div class="score" style="--w:45%"><dt>SEO</dt><dd><b>45</b><span>/100</span></dd></div>
-        <div class="score" style="--w:41%"><dt>GEO</dt><dd><b>41</b><span>/100</span></dd></div>
-        <div class="score" style="--w:33%"><dt>CRO</dt><dd><b>3.3</b><span>/10</span></dd></div>
-      </dl>
-      <p class="sheet-h">관측</p>
-      <ul class="findings">
-        <li class="warn"><span>구조화 데이터 <b>0건</b></span></li>
-        <li class="warn"><span>예약 버튼이 첫 화면에 <b>없음</b></span></li>
-        <li class="good"><span>사이트맵·색인은 <b>정상</b></span></li>
-      </ul>
-      <p class="sheet-foot">주소를 넣으면 이 자리에 3초 진단 결과가 나옵니다.</p>
-    </aside>
+      <div class="meas">
+        <code>M-02</code>
+        <b>HTTP 전수 크롤링</b>
+        <p>30쪽까지 상태코드·리다이렉트·중복 URL을 모두 확인합니다.</p>
+      </div>
+      <div class="meas">
+        <code>M-03</code>
+        <b>Schema.org JSON-LD</b>
+        <p>타입별 필수 속성의 누락과 오류를 짚습니다.</p>
+      </div>
+      <div class="meas">
+        <code>M-04</code>
+        <b>AI 검색 인용 테스트</b>
+        <p>같은 질문에 어떤 업체와 출처가 인용되는지 비교합니다.</p>
+      </div>
+    </div>
+    <p class="measure-foot">측정 일시·화면 크기·차단 여부를 리포트에 함께 적습니다. 조건이 다르면 값도 달라지기 때문입니다.</p>
   </div>
 </section>
 
@@ -792,95 +899,107 @@ section[id]{scroll-margin-top:96px}
         <p>찾고, 견주고, 팔리게. 순서대로 이어지고, 필요한 것만 고르시면 됩니다.</p>
       </div>
 
-      <div class="products">
-        <article class="product">
-          <div>
-            <p class="product-no">상품 01</p>
-            <h3>검색 진단 리포트</h3>
-            <p class="product-desc">7개 영역, 공개 페이지 30장까지.</p>
-            <p class="product-state">판매 중</p>
-            <a class="text-link" href="#preview" data-preview-jump="1">리포트 미리보기</a>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top">
+            <span class="plan-no">상품 01</span>
+            <span class="plan-state">판매 중</span>
           </div>
-          <div>
-            <ul class="tiers">
-              <li class="tier entry">
-                <span class="tier-name">STANDARD<span class="tier-flag">런칭가</span></span>
-                <span class="tier-price">149,000<small>원</small></span>
-                <span class="tier-spec">진단서 35~45쪽 · 실행 우선순위 · 카피 3건 · 3영업일</span>
-              </li>
-              <li class="tier">
-                <span class="tier-name">DELUXE</span>
-                <span class="tier-price">490,000<small>원</small></span>
-                <span class="tier-spec">우선순위 5개 실제 수정 · 확인표 · 7영업일</span>
-              </li>
-              <li class="tier">
-                <span class="tier-name">PREMIUM</span>
-                <span class="tier-price">1,190,000<small>원</small></span>
-                <span class="tier-spec">수정 + 30일 재점검 · 카피 3장 · 21영업일</span>
-              </li>
-            </ul>
-            <p class="product-note">정가 19만·59만·129만 원 · 수정 2·2·3회 · 30페이지 초과 시 장당 2,000원</p>
-          </div>
-        </article>
-
-        <article class="product">
-          <div>
-            <p class="product-no">상품 02</p>
-            <h3>전환 · 카피 진단</h3>
-            <p class="product-desc">보이는데 안 팔리는 이유를 문구에서 찾습니다.</p>
-            <p class="product-state">판매 중</p>
-            <a class="text-link" href="#preview" data-preview-jump="2">리포트 미리보기</a>
-          </div>
-          <div>
-            <ul class="tiers">
-              <li class="tier entry">
-                <span class="tier-name">STANDARD<span class="tier-flag">런칭가</span></span>
-                <span class="tier-price">59,000<small>원</small></span>
-                <span class="tier-spec">1장 · 7축 점수표 · 카피 3건 · 3일</span>
-              </li>
-              <li class="tier">
-                <span class="tier-name">DELUXE</span>
-                <span class="tier-price">169,000<small>원</small></span>
-                <span class="tier-spec">3장 · 카피 6건 · 폼 설계 · 7일</span>
-              </li>
-              <li class="tier">
-                <span class="tier-name">PREMIUM</span>
-                <span class="tier-price">390,000<small>원</small></span>
-                <span class="tier-spec">5장 전면 재작성 · 4주 실험 · 21일</span>
-              </li>
-            </ul>
-            <p class="product-note">정가 7.9만·21.9만·49만 원 · 수정 1·2·3회 · 초과 1장 30,000원</p>
-            <a class="text-link" href="/cro/" style="margin-top:14px;font-size:.82rem">전환 진단 상세 보기</a>
+          <h3>검색 진단 리포트</h3>
+          <p class="plan-desc">7개 영역, 공개 페이지 30장까지. 점수와 고칠 순서를 한 문서에.</p>
+          <dl class="plan-specs">
+            <div><dt>리포트</dt><dd>PDF 35~45쪽</dd></div>
+            <div><dt>진단</dt><dd>7개 영역 · 30쪽</dd></div>
+            <div><dt>실행표</dt><dd>이번 주 / 2주 / 1개월</dd></div>
+            <div><dt>추천</dt><dd>검색·AI 노출이 멈춘 사이트</dd></div>
+          </dl>
+          <ul class="tiers">
+            <li class="tier entry">
+              <div class="tier-head"><span class="tier-name">STANDARD<span class="tier-flag">런칭가</span></span><span class="tier-price">149,000<small>원</small></span></div>
+              <span class="tier-spec">진단서 35~45쪽 · 우선순위 표 · 카피 3건 · 3영업일</span>
+            </li>
+            <li class="tier">
+              <div class="tier-head"><span class="tier-name">DELUXE</span><span class="tier-price">490,000<small>원</small></span></div>
+              <span class="tier-spec">우선순위 5개 실제 수정 · 확인표 · 7영업일</span>
+            </li>
+            <li class="tier">
+              <div class="tier-head"><span class="tier-name">PREMIUM</span><span class="tier-price">1,190,000<small>원</small></span></div>
+              <span class="tier-spec">수정 + 30일 재점검 · 카피 3장 · 21영업일</span>
+            </li>
+          </ul>
+          <p class="plan-note">정가 19만·59만·129만 원 · 수정 2·2·3회 · 30쪽 초과 시 장당 2,000원</p>
+          <div class="plan-foot">
+            <a href="#preview" data-preview-jump="1">리포트 미리보기</a>
+            <a class="k-a" href="https://kmong.com/@니니즈SEO" target="_blank" rel="noopener">크몽에서 보기</a>
           </div>
         </article>
 
-        <article class="product">
-          <div>
-            <p class="product-no">상품 03</p>
-            <h3>경쟁사 비교 리포트</h3>
-            <p class="product-desc">경쟁사 3~5곳, 같은 12항목. 우리 사이트가 없어도 됩니다.</p>
-            <p class="product-state pending">심사 중</p>
-            <a class="text-link" href="#preview" data-preview-jump="3">리포트 미리보기</a>
+        <article class="plan">
+          <div class="plan-top">
+            <span class="plan-no">상품 02</span>
+            <span class="plan-state">판매 중</span>
           </div>
-          <div>
-            <ul class="tiers">
-              <li class="tier entry">
-                <span class="tier-name">STANDARD<span class="tier-flag">런칭가</span></span>
-                <span class="tier-price">89,000<small>원</small></span>
-                <span class="tier-spec">3곳 × 12항목 · 실행 5개 · 3일</span>
-              </li>
-              <li class="tier">
-                <span class="tier-name">DELUXE</span>
-                <span class="tier-price">199,000<small>원</small></span>
-                <span class="tier-spec">5곳 · 검색어 20개 · 격차 맵 · 7일</span>
-              </li>
-              <li class="tier">
-                <span class="tier-name">PREMIUM</span>
-                <span class="tier-price">390,000<small>원</small></span>
-                <span class="tier-spec">우리 격차 진단 · 30일 재측정 · 21일</span>
-              </li>
-            </ul>
-            <p class="product-note">정가 11.9만·25.9만·49만 원 · 1곳당 30,000~35,000원</p>
+          <h3>전환 · 카피 진단</h3>
+          <p class="plan-desc">보이는데 안 팔리는 이유를 문구와 동선에서 찾습니다.</p>
+          <dl class="plan-specs">
+            <div><dt>리포트</dt><dd>PDF + 표 원본</dd></div>
+            <div><dt>진단</dt><dd>랜딩 1장 · 7축 점수</dd></div>
+            <div><dt>카피</dt><dd>Before/After 3건</dd></div>
+            <div><dt>추천</dt><dd>보이는데 문의가 없는 랜딩</dd></div>
+          </dl>
+          <ul class="tiers">
+            <li class="tier entry">
+              <div class="tier-head"><span class="tier-name">STANDARD<span class="tier-flag">런칭가</span></span><span class="tier-price">59,000<small>원</small></span></div>
+              <span class="tier-spec">1장 · 7축 점수표 · 카피 3건 · 3일</span>
+            </li>
+            <li class="tier">
+              <div class="tier-head"><span class="tier-name">DELUXE</span><span class="tier-price">169,000<small>원</small></span></div>
+              <span class="tier-spec">3장 · 카피 6건 · 폼 설계 · 7일</span>
+            </li>
+            <li class="tier">
+              <div class="tier-head"><span class="tier-name">PREMIUM</span><span class="tier-price">390,000<small>원</small></span></div>
+              <span class="tier-spec">5장 전면 재작성 · 4주 실험 · 21일</span>
+            </li>
+          </ul>
+          <p class="plan-note">정가 7.9만·21.9만·49만 원 · 수정 1·2·3회 · 초과 1장 30,000원</p>
+          <div class="plan-foot">
+            <a href="#preview" data-preview-jump="2">리포트 미리보기</a>
+            <a class="k-a" href="https://kmong.com/@니니즈SEO" target="_blank" rel="noopener">크몽에서 보기</a>
+            <a href="/cro/" style="font-size:.78rem;font-weight:600;color:var(--ink-50);border-bottom-color:var(--rule-strong)">전환 진단 상세</a>
+          </div>
+        </article>
+
+        <article class="plan">
+          <div class="plan-top">
+            <span class="plan-no">상품 03</span>
+            <span class="plan-state pending">심사 중</span>
+          </div>
+          <h3>경쟁사 비교 리포트</h3>
+          <p class="plan-desc">경쟁사 3~5곳을 같은 12항목으로. 우리 사이트가 없어도 됩니다.</p>
+          <dl class="plan-specs">
+            <div><dt>리포트</dt><dd>비교표 + 격차 요약</dd></div>
+            <div><dt>진단</dt><dd>3~5곳 × 12항목</dd></div>
+            <div><dt>실행</dt><dd>우선순위 5개</dd></div>
+            <div><dt>추천</dt><dd>경쟁사와 무엇이 다른지 모를 때</dd></div>
+          </dl>
+          <ul class="tiers">
+            <li class="tier entry">
+              <div class="tier-head"><span class="tier-name">STANDARD<span class="tier-flag">런칭가</span></span><span class="tier-price">89,000<small>원</small></span></div>
+              <span class="tier-spec">3곳 × 12항목 · 실행 5개 · 3일</span>
+            </li>
+            <li class="tier">
+              <div class="tier-head"><span class="tier-name">DELUXE</span><span class="tier-price">199,000<small>원</small></span></div>
+              <span class="tier-spec">5곳 · 검색어 20개 · 격차 맵 · 7일</span>
+            </li>
+            <li class="tier">
+              <div class="tier-head"><span class="tier-name">PREMIUM</span><span class="tier-price">390,000<small>원</small></span></div>
+              <span class="tier-spec">우리 격차 진단 · 30일 재측정 · 21일</span>
+            </li>
+          </ul>
+          <p class="plan-note">정가 11.9만·25.9만·49만 원 · 1곳당 30,000~35,000원</p>
+          <div class="plan-foot">
+            <a href="#preview" data-preview-jump="3">리포트 미리보기</a>
+            <span class="k-wait">심사 중 · 승인 후 열립니다</span>
           </div>
         </article>
       </div>
@@ -913,55 +1032,73 @@ section[id]{scroll-margin-top:96px}
         </div>
 
         <div class="pv-panel" role="tabpanel" id="pv-1" aria-labelledby="pv-tab-1" tabindex="0">
-          <figure class="pv-cover">
-            <img src="assets/report-preview-1-cover.webp" width="760" height="1062" loading="lazy" decoding="async" alt="검색 진단 리포트 표지 예시 — A지역 정형외과의원, 종합 61점, 크롤링·색인 60, 인덱싱·중복 URL 48">
-            <figcaption>표지 · 전체 10쪽 중 1쪽</figcaption>
-          </figure>
+          <div class="pv-docs">
+            <figure>
+              <img src="assets/report-preview-1-cover.webp" width="760" height="1062" loading="lazy" decoding="async" alt="검색 진단 리포트 표지 예시 — A지역 정형외과의원, 종합 61점, 크롤링·색인 60, 인덱싱·중복 URL 48">
+              <figcaption>표지</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/report-preview-1-page.webp" width="760" height="1062" loading="lazy" decoding="async" alt="검색 진단 리포트 1쪽 예시 — 이 리포트에 담긴 것, 측정 방법과 측정하지 않은 것">
+              <figcaption>1쪽 · 이 리포트에 담긴 것</figcaption>
+            </figure>
+          </div>
           <div class="pv-body">
             <p class="pv-kicker">상품 01 · 검색 진단 리포트</p>
             <h3>점수와 고칠 순서</h3>
             <p class="pv-desc">7개 영역 점수와 근거, 이번 주에 할 일을 한 장에 정리합니다.</p>
-            <ul class="pv-list">
-              <li>종합 점수와 등급</li>
-              <li>영역별 관측·추정·시사점</li>
-              <li>실행 우선순위 로드맵</li>
-            </ul>
+            <dl class="pv-spec">
+              <div><dt>수록</dt><dd>종합 점수 · 7영역 진단 · 수정 코드 · 우선순위 로드맵</dd></div>
+              <div><dt>형식</dt><dd>PDF 리포트 + 표 원본</dd></div>
+              <div><dt>근거</dt><dd>공개 페이지 26쪽 실측</dd></div>
+            </dl>
             <button class="btn btn-ghost pv-open" type="button" data-open="1">표지와 1쪽 크게 보기</button>
           </div>
         </div>
 
         <div class="pv-panel" role="tabpanel" id="pv-2" aria-labelledby="pv-tab-2" tabindex="0" hidden>
-          <figure class="pv-cover">
-            <img src="assets/report-preview-2-cover.webp" width="760" height="1062" loading="lazy" decoding="async" alt="전환·카피 진단 리포트 표지 예시 — B사 업무관리 SaaS, 전환 점수 55, 현재 전환율 1.8퍼센트">
-            <figcaption>표지 · 전체 9쪽 중 1쪽</figcaption>
-          </figure>
+          <div class="pv-docs">
+            <figure>
+              <img src="assets/report-preview-2-cover.webp" width="760" height="1062" loading="lazy" decoding="async" alt="전환·카피 진단 리포트 표지 예시 — B사 업무관리 SaaS, 전환 점수 55, 현재 전환율 1.8퍼센트">
+              <figcaption>표지</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/report-preview-2-page.webp" width="760" height="1062" loading="lazy" decoding="async" alt="전환·카피 진단 리포트 1쪽 예시 — 이 리포트에 담긴 것">
+              <figcaption>1쪽 · 이 리포트에 담긴 것</figcaption>
+            </figure>
+          </div>
           <div class="pv-body">
             <p class="pv-kicker">상품 02 · 전환·카피 진단</p>
             <h3>병목과 바뀐 문구</h3>
             <p class="pv-desc">어디서 나가는지, 어떤 문구로 바꾸는지를 나란히 보여 드립니다.</p>
-            <ul class="pv-list">
-              <li>7축 점수표</li>
-              <li>카피 Before/After 6건</li>
-              <li>폼·CTA 체크리스트</li>
-            </ul>
+            <dl class="pv-spec">
+              <div><dt>수록</dt><dd>7축 점수표 · 카피 Before/After · 폼·CTA 체크리스트</dd></div>
+              <div><dt>형식</dt><dd>PDF 리포트 + 표 원본</dd></div>
+              <div><dt>근거</dt><dd>랜딩·상세페이지 1장 실측</dd></div>
+            </dl>
             <button class="btn btn-ghost pv-open" type="button" data-open="2">표지와 1쪽 크게 보기</button>
           </div>
         </div>
 
         <div class="pv-panel" role="tabpanel" id="pv-3" aria-labelledby="pv-tab-3" tabindex="0" hidden>
-          <figure class="pv-cover">
-            <img src="assets/report-preview-3-cover.webp" width="760" height="1062" loading="lazy" decoding="async" alt="경쟁사 비교 리포트 표지 예시 — K사 산업용 정비, 4사 중 3위, AI 답변 인용 0건">
-            <figcaption>표지 · 전체 9쪽 중 1쪽</figcaption>
-          </figure>
+          <div class="pv-docs">
+            <figure>
+              <img src="assets/report-preview-3-cover.webp" width="760" height="1062" loading="lazy" decoding="async" alt="경쟁사 비교 리포트 표지 예시 — K사 산업용 정비, 4사 중 3위, AI 답변 인용 0건">
+              <figcaption>표지</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/report-preview-3-page.webp" width="760" height="1062" loading="lazy" decoding="async" alt="경쟁사 비교 리포트 1쪽 예시 — 이 리포트에 담긴 것">
+              <figcaption>1쪽 · 이 리포트에 담긴 것</figcaption>
+            </figure>
+          </div>
           <div class="pv-body">
             <p class="pv-kicker">상품 03 · 경쟁사 비교</p>
             <h3>같은 항목으로 나란히</h3>
             <p class="pv-desc">경쟁사 3~5곳과 같은 12항목으로 재고, 격차만 남깁니다.</p>
-            <ul class="pv-list">
-              <li>4사 비교 매트릭스</li>
-              <li>AI 답변 인용 테스트</li>
-              <li>30일 실행 플랜</li>
-            </ul>
+            <dl class="pv-spec">
+              <div><dt>수록</dt><dd>4사 비교 매트릭스 · AI 답변 인용 테스트 · 30일 실행 플랜</dd></div>
+              <div><dt>형식</dt><dd>PDF 리포트 + 표 원본</dd></div>
+              <div><dt>근거</dt><dd>경쟁사 공개 페이지 실측</dd></div>
+            </dl>
             <button class="btn btn-ghost pv-open" type="button" data-open="3">표지와 1쪽 크게 보기</button>
           </div>
         </div>
@@ -1021,10 +1158,23 @@ section[id]{scroll-margin-top:96px}
         <h2 id="process-title">첫 통화 없이, 문서로 끝납니다</h2>
       </div>
       <div class="steps">
-        <div class="step"><p class="n">01</p><h3>문의</h3><p>크몽·이메일로 사이트 주소와 업종을 보냅니다.</p></div>
-        <div class="step"><p class="n">02</p><h3>범위 확정</h3><p>페이지 수와 확인할 항목을 정합니다.</p></div>
-        <div class="step"><p class="n">03</p><h3>측정</h3><p>공개 페이지만으로 7개 영역을 잽니다.</p></div>
-        <div class="step"><p class="n">04</p><h3>납품</h3><p>PDF 리포트와 실행표를 드립니다.</p></div>
+        <div class="step"><p class="n">01</p><h3>크몽 주문 · URL 전달</h3><p>크몽에서 상품을 고르고, 진단할 사이트 주소를 보냅니다.</p></div>
+        <div class="step"><p class="n">02</p><h3>공개 페이지 실측</h3><p>페이지 수와 범위를 확정하고, 7개 영역을 같은 자로 잽니다.</p></div>
+        <div class="step"><p class="n">03</p><h3>PDF 리포트 납품</h3><p>리포트·표 원본·실행 우선순위를 크몽으로 전달합니다.</p></div>
+        <div class="step"><p class="n">04</p><h3>실행 Q&amp;A</h3><p>우선순위 항목을 어떻게 고칠지, 문서 기준으로 답합니다.</p></div>
+      </div>
+
+      <div class="reassure">
+        <div>
+          <p class="r-kicker">비밀유지</p>
+          <h3>비밀번호와 서버 권한은 요구하지 않습니다</h3>
+          <p>필요한 것은 공개 URL 하나입니다. 관리자 계정, FTP, DB 접속을 요청하지 않고 누구나 열 수 있는 페이지에서만 확인합니다. 전달받은 주소는 진단 목적 외에는 쓰지 않습니다.</p>
+        </div>
+        <ul>
+          <li><b>필요</b><span>공개 URL 1개 — 경쟁사 비교는 경쟁사 주소만</span></li>
+          <li><b>요구 없음</b><span>관리자 계정 · FTP · DB · 서버 로그</span></li>
+          <li><b>확인 범위</b><span>로그인 없이 열리는 페이지와 robots.txt</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1209,6 +1359,7 @@ section[id]{scroll-margin-top:96px}
     </div>
   </div>
 </section>
+
 </main>
 
 <footer class="site-foot">
