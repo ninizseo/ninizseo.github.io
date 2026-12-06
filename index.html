@@ -230,7 +230,7 @@ section[id]{scroll-margin-top:96px}
 .pv-tabs button{font:inherit;font-size:.9rem;font-weight:700;color:var(--ink-50);background:transparent;border:1px solid var(--rule-strong);border-radius:3px;padding:11px 16px;cursor:pointer;letter-spacing:-.01em;transition:background .18s,color .18s,border-color .18s}
 .pv-tabs button:hover{color:var(--ink);border-color:var(--ink-50)}
 .pv-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.pv-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:52px;align-items:start;margin-top:36px}
+.pv-panel{display:grid;grid-template-columns:336px minmax(0,1fr);gap:56px;align-items:start;margin-top:36px}
 .pv-panel[hidden]{display:none}
 .pv-cover{margin:0}
 .pv-cover img{width:100%;border:1px solid var(--rule-strong);box-shadow:0 32px 56px -34px rgba(11,25,48,.6)}
@@ -256,8 +256,8 @@ section[id]{scroll-margin-top:96px}
 .pv-close{width:40px;height:40px;border:1px solid var(--rule-strong);border-radius:3px;background:transparent;font-size:1rem;line-height:1;color:var(--ink);cursor:pointer}
 .pv-close:hover{background:rgba(11,25,48,.05)}
 .pv-modal-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px;overflow:auto;flex:1 1 auto;align-items:start}
-.pv-modal-body figure{margin:0}
-.pv-modal-body img{width:100%;border:1px solid var(--rule);background:#fff}
+.pv-modal-body figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pv-modal-body img{width:auto;max-width:100%;max-height:calc(94vh - 240px);border:1px solid var(--rule);background:#fff}
 .pv-modal-body figcaption{margin-top:8px;font-size:.74rem;color:var(--ink-50)}
 .pv-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--rule);flex:0 0 auto}
 .pv-modal-foot button{font:inherit;font-size:.85rem;font-weight:700;color:var(--ink-70);background:none;border:0;padding:10px 2px;cursor:pointer;min-height:44px}
@@ -304,7 +304,7 @@ section[id]{scroll-margin-top:96px}
 .note{margin-top:24px;font-size:.8rem;line-height:1.75;color:var(--ink-50)}
 
 /* ---------- 08 faq ---------- */
-.faq{max-width:800px;margin-top:38px;border-top:1px solid var(--ink)}
+.faq{margin-top:38px;border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--rule)}
 .faq summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:start;padding:22px 0;cursor:pointer;font-size:.98rem;font-weight:700;line-height:1.6;letter-spacing:-.015em;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
@@ -384,7 +384,7 @@ section[id]{scroll-margin-top:96px}
   .steps{grid-template-columns:1fr 1fr;gap:0}
   .step:nth-child(3){border-left:0;padding-left:0}
   .step:nth-child(n+3){margin-top:26px}
-  .pv-panel{grid-template-columns:240px minmax(0,1fr);gap:32px}
+  .pv-panel{grid-template-columns:260px minmax(0,1fr);gap:36px}
   .case{grid-template-columns:260px minmax(0,1fr);gap:28px}
   .about{grid-template-columns:1fr;gap:32px}
   .film-in{grid-template-columns:1fr;grid-template-areas:"head" "phone" "points";gap:32px}
@@ -416,6 +416,7 @@ section[id]{scroll-margin-top:96px}
   .pv-list{margin-top:20px}
   .pv-modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0}
   .pv-modal-body{grid-template-columns:1fr;padding:16px;gap:20px}
+  .pv-modal-body img{max-height:calc(100dvh - 220px)}
   .pv-modal-head{padding:12px 16px}
   .pv-modal-foot{padding:10px 16px}
   .case{grid-template-columns:1fr;gap:20px}
