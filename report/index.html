@@ -9,6 +9,10 @@
 <meta name="author" content="니니즈SEO">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="canonical" href="https://ninizseo.github.io/report/">
+<link rel="alternate" type="text/plain" href="https://ninizseo.github.io/llms.txt" title="llms.txt">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:author" content="니니즈SEO">
 
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
@@ -39,7 +43,7 @@
 
 :root{
   --page:#F4F6FA;--paper:#F8FAFC;--sheet:#FFFFFF;
-  --ink:#0F172A;--body:#3F4C63;--muted:#64748B;--faint:#8B98AC;
+  --ink:#0F172A;--body:#3F4C63;--muted:#55637A;--faint:#606E85;
   --line:#E2E8F0;--line2:#EDF1F7;--line-strong:#CBD5E1;
   --accent:#1D4FD8;--accent-ink:#16306B;--wash:#EEF3FF;
   --navy:#07172F;
@@ -67,14 +71,23 @@ h1,h2,h3,p{margin:0}
 /* ---------- site header (matches ninizseo.github.io) ---------- */
 .site-head{position:sticky;top:0;z-index:50;background:var(--page);border-bottom:1px solid var(--line-strong)}
 .bar{width:min(1180px,100% - (var(--pad) * 2));margin-inline:auto;display:flex;align-items:center;gap:24px;min-height:72px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.05rem;letter-spacing:-.03em;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:800;font-size:1.05rem;letter-spacing:-.03em;flex:0 0 auto}
 .brand img{width:30px;height:30px;border-radius:50%}
 .brand small{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.35}
 .nav{display:flex;gap:22px;margin-left:auto;font-size:.9rem;font-weight:500;color:var(--body)}
-.nav a{padding:9px 0;border-bottom:1.5px solid transparent;white-space:nowrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 0;border-bottom:1.5px solid transparent;white-space:nowrap}
 .nav a:hover{color:var(--ink);border-color:var(--ink)}
-.head-cta{flex:0 0 auto;border:1px solid var(--ink);border-radius:3px;padding:10px 16px;font-size:.84rem;font-weight:700;line-height:1.3;transition:background .18s,color .18s}
+.head-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--ink);border-radius:3px;padding:10px 16px;font-size:.84rem;font-weight:700;line-height:1.3;transition:background .18s,color .18s}
 .head-cta:hover{background:var(--ink);color:#fff}
+
+/* ---------- breadcrumb ---------- */
+.crumb{width:min(var(--measure),100% - 64px);margin:20px auto 0;font-size:.8rem;color:var(--muted)}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0;padding:0;list-style:none}
+.crumb li{display:flex;align-items:center;gap:8px}
+.crumb li+li::before{content:"/";color:var(--line-strong)}
+.crumb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--body)}
+.crumb a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumb [aria-current="page"]{color:var(--ink);font-weight:700}
 
 /* ---------- report sheet ---------- */
 .sheet{width:min(var(--measure),100% - 64px);margin:36px auto 56px;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 60px -46px rgba(10,24,48,.5)}
@@ -104,7 +117,7 @@ section[id]{scroll-margin-top:96px}
 
 .toc{display:flex;flex-wrap:wrap;gap:6px 18px;padding:18px 0 26px;font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--line)}
 .toc b{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--accent);margin-right:6px;letter-spacing:.04em}
-.toc a{border-bottom:1px solid transparent;padding:3px 0}
+.toc a{border-bottom:1px solid transparent;padding:3px 0;display:inline-flex;align-items:center;min-height:44px}
 .toc a:hover{color:var(--ink);border-color:var(--line-strong)}
 
 /* ---------- sections ---------- */
@@ -208,13 +221,14 @@ h2 em{font-style:normal;color:var(--accent)}
 .f-brand img{width:24px;height:24px;border-radius:50%}
 .f-desc{margin-top:10px;max-width:26em;line-height:1.75}
 .f-links{display:flex;flex-wrap:wrap;gap:6px 20px;line-height:1.8}
-.f-links a{color:var(--body)}
+.f-links a{color:var(--body);display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .f-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .f-bot{width:min(1180px,100% - (var(--pad) * 2));margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:.76rem;color:var(--faint)}
 
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   :root{--pad:20px}
+  .crumb{width:100%;padding-inline:22px;margin-top:8px}
   .bar{flex-wrap:wrap;min-height:0;padding:12px 0 0;gap:10px}
   .brand small{display:none}
   .nav{order:3;width:100%;margin:2px 0 8px;gap:18px;overflow-x:auto;font-size:.86rem;scrollbar-width:none}
@@ -264,30 +278,77 @@ h2 em{font-style:normal;color:var(--accent)}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "지역 업체 홈페이지 50곳의 첫 화면에서 확인한 것",
-  "description": "지역 업체 홈페이지 50곳의 공개 첫 화면 HTML에서 이미지 alt, JSON-LD, 모바일 표시 설정, 제목·설명 길이를 같은 기준으로 확인한 실측 리포트. 업체명·도메인은 밝히지 않았습니다.",
-  "inLanguage": "ko",
-  "datePublished": "2026-12-09",
-  "dateModified": "2026-12-09",
-  "author": {
-    "@type": "Organization",
-    "name": "니니즈SEO",
-    "url": "https://ninizseo.github.io/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "니니즈SEO",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://ninizseo.github.io/assets/logo-512.png"
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "Report"
+      ],
+      "@id": "https://ninizseo.github.io/report/#article",
+      "headline": "지역 업체 홈페이지 50곳의 첫 화면에서 확인한 것",
+      "description": "지역 업체 홈페이지 50곳의 공개 첫 화면 HTML에서 이미지 alt, JSON-LD, 모바일 표시 설정, 제목·설명 길이를 같은 기준으로 확인한 실측 리포트. 업체명·도메인은 밝히지 않았습니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Organization",
+        "name": "니니즈SEO",
+        "url": "https://ninizseo.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "니니즈SEO",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ninizseo.github.io/assets/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ninizseo.github.io/report/"
+      },
+      "about": "지역 업체 홈페이지 첫 화면의 이미지 대체 텍스트·구조화 데이터·모바일 설정·제목과 설명 길이 실측"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ninizseo.github.io/report/#webpage",
+      "url": "https://ninizseo.github.io/report/",
+      "name": "지역 업체 홈페이지 50곳 첫 화면 실측 리포트 | 니니즈SEO",
+      "description": "지역 업체 홈페이지 50곳의 공개 첫 화면 HTML에서 이미지 대체 텍스트(alt), 구조화 데이터(JSON-LD), 모바일 표시 설정, 제목·설명 길이를 같은 기준으로 확인한 실측 리포트입니다.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://ninizseo.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://ninizseo.github.io/report/#article"
+      },
+      "breadcrumb": {
+        "@id": "https://ninizseo.github.io/report/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ninizseo.github.io/assets/og-cover.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ninizseo.github.io/report/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ninizseo.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "50곳 실측 리포트",
+          "item": "https://ninizseo.github.io/report/"
+        }
+      ]
     }
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ninizseo.github.io/report/"
-  },
-  "about": "지역 업체 홈페이지 첫 화면의 이미지 대체 텍스트·구조화 데이터·모바일 설정·제목과 설명 길이 실측"
+  ]
 }
 </script>
 </head>
@@ -297,7 +358,7 @@ h2 em{font-style:normal;color:var(--accent)}
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="../" aria-label="니니즈SEO 홈으로">
-      <img src="../assets/logo-256.png" width="30" height="30" alt="니니즈SEO 로고">
+      <img src="../assets/logo-96.webp" width="30" height="30" alt="니니즈SEO 로고">
       <span>니니즈SEO<small>검색·AI 노출·전환 진단</small></span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
@@ -311,13 +372,14 @@ h2 em{font-style:normal;color:var(--accent)}
 </header>
 
 <main id="main">
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="../">홈</a></li><li><span aria-current="page">50곳 실측 리포트</span></li></ol></nav>
 <article class="sheet">
 
   <!-- 표지 -->
   <section class="cover pad" aria-labelledby="cover-title">
     <span class="ruler" aria-hidden="true"></span>
     <div class="rhead">
-      <div class="rb"><img src="../assets/logo-256.png" width="26" height="26" alt="">니니즈SEO</div>
+      <div class="rb"><img src="../assets/logo-96.webp" width="26" height="26" alt="니니즈SEO 로고">니니즈SEO</div>
       <div class="rn">실측 리포트 · 2026.12</div>
     </div>
 
@@ -565,13 +627,15 @@ h2 em{font-style:normal;color:var(--accent)}
 <footer class="site-foot">
   <div class="foot-in">
     <div>
-      <div class="f-brand"><img src="../assets/favicon-64.png" width="24" height="24" alt="">니니즈SEO</div>
+      <div class="f-brand"><img src="../assets/favicon-64.png" width="24" height="24" alt="니니즈SEO 로고" loading="lazy" decoding="async">니니즈SEO</div>
       <p class="f-desc">홈페이지 SEO·GEO·CRO 진단. 공개된 첫 화면만으로 지금 상태를 문서로 확정합니다.</p>
     </div>
     <div class="f-links">
       <a href="../">홈</a>
       <a href="../#services">상품·가격</a>
       <a href="../#preview">리포트 미리보기</a>
+      <a href="../cro/">전환 진단 상세</a>
+      <a href="../shorts/">숏폼 광고 제작</a>
       <a href="https://kmong.com/gig/891002" target="_blank" rel="noopener">크몽 1호</a>
       <a href="mailto:social4841@gmail.com">social4841@gmail.com</a>
     </div>
