@@ -14,4 +14,10 @@
     <loc>https://ninizseo.github.io/report/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
+  <url>
+    <loc>https://ninizseo.github.io/shorts/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
